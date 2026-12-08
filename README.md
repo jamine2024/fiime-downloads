@@ -108,4 +108,3 @@ sha256sum FiimeAI-Roundtable_0.1.0_x64-setup.exe
 
 ---
 
-交流群 1121243020 ｜ 中转站 pursueray.cn ｜ 官网 https://aaaa.yiye.pw/ ｜ 本项目完全免费
