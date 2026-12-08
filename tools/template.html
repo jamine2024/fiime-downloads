@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="飞觅软件下载中心：圆桌AI、IM客服、IP爆款大师、Manta配音助手、视频下载助手、MantaAI 画布 OS、OKB 知识库、FiimeTTS。GitHub Release 托管，国内加速线路自动选优。">
+  <title>软件下载中心 · 飞觅</title>
+  <link rel="icon" href="assets/icons/canvas-os.png" type="image/png">
+  <style>
+    :root {
+      --ink: #171714;
+      --muted: #73726b;
+      --paper: #f5f2ec;
+      --surface: #fffdf9;
+      --line: rgba(23, 23, 20, .10);
+      --line-strong: rgba(23, 23, 20, .18);
+      --radius: 26px;
+      font-family: "Microsoft YaHei", "Microsoft YaHei UI", "PingFang SC",
+                   "Hiragino Sans GB", "Heiti SC", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% -4%, rgba(66, 217, 212, .18), transparent 31rem),
+        radial-gradient(circle at 96% 6%, rgba(64, 105, 255, .12), transparent 28rem),
+        var(--paper);
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+
+    .shell { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+
+    /* ---------- top ---------- */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 26px 0;
+    }
+
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+    }
+
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 12px; background: var(--ink); color: #fff;
+      box-shadow: 0 8px 20px -10px rgba(23, 23, 20, .6);
+    }
+
+    .brand-mark svg { width: 18px; height: 18px; }
+
+    .topbar-meta { display: flex; align-items: center; gap: 10px; }
+
+    .os-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 253, 249, .52); color: #5e5d57;
+      font-size: 12px; font-weight: 600; letter-spacing: .02em;
+      backdrop-filter: blur(8px); text-decoration: none;
+    }
+
+    .os-pill svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .os-pill:hover { border-color: var(--line-strong); }
+
+    /* ---------- hero ---------- */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .7fr);
+      align-items: end; gap: 64px; padding: 42px 0 52px;
+    }
+
+    .kicker {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 22px;
+      color: #77756d; font-size: 11px; font-weight: 700; letter-spacing: .16em;
+    }
+
+    .kicker::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+
+    h1 {
+      margin: 0; font-size: clamp(44px, 6.2vw, 82px);
+      font-weight: 800; line-height: .98; letter-spacing: -.055em;
+    }
+
+    h1 span { color: #818077; font-weight: 750; white-space: nowrap; }
+
+    .hero-side { padding-bottom: 7px; }
+
+    .hero-side > p {
+      max-width: 38ch; margin: 0 0 28px; color: var(--muted);
+      font-size: 15px; line-height: 1.8;
+    }
+
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 20px 34px;
+      padding-top: 20px; border-top: 1px solid var(--line);
+    }
+
+    .stat { display: grid; gap: 5px; }
+
+    .stat strong {
+      font-size: 21px; font-weight: 750; line-height: 1;
+      letter-spacing: -.035em; font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      color: #8b897f; font-size: 11px; font-weight: 600; letter-spacing: .04em;
+    }
+
+    /* ---------- toolbar ---------- */
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 14px 0; margin-bottom: 22px;
+      background: linear-gradient(var(--paper) 72%, rgba(245, 242, 236, 0));
+    }
+
+    .chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 253, 249, .78); color: #5f5d55;
+      font-size: 12.5px; font-weight: 650; cursor: pointer; white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+
+    .chip:hover { border-color: var(--line-strong); }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ink); border-color: var(--ink); color: #fff;
+    }
+
+    .chip em {
+      font-style: normal; font-size: 10.5px;
+      font-variant-numeric: tabular-nums; opacity: .55;
+    }
+
+    .chip[aria-pressed="true"] em { opacity: .7; }
+
+    .search {
+      position: relative; flex: 1 1 240px; min-width: 200px;
+      max-width: 340px; margin-left: auto;
+    }
+
+    .search svg {
+      position: absolute; top: 50%; left: 13px; width: 15px; height: 15px;
+      transform: translateY(-50%); color: #a09d93; pointer-events: none;
+    }
+
+    .search input {
+      width: 100%; padding: 11px 34px 11px 36px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 253, 249, .86); font: inherit; font-size: 13px;
+      color: var(--ink); outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .search input::placeholder { color: #a8a59b; }
+    .search input:focus { border-color: rgba(23, 23, 20, .32); box-shadow: 0 0 0 4px rgba(23, 23, 20, .06); }
+
+    .search-clear {
+      position: absolute; top: 50%; right: 8px; display: none; place-items: center;
+      width: 22px; height: 22px; border: 0; border-radius: 50%;
+      background: #e8e4db; color: #6d6a61; font-size: 13px; line-height: 1;
+      cursor: pointer; transform: translateY(-50%);
+    }
+
+    .search.has-value .search-clear { display: grid; }
+
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; margin: 0 0 14px;
+    }
+
+    .section-head h2 { margin: 0; font-size: 16px; font-weight: 750; letter-spacing: -.02em; }
+
+    .section-head span {
+      color: #8b897f; font-size: 12px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- cards ---------- */
+    .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .app-card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 24px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 28px 60px -46px rgba(23,23,20,.42);
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .app-card::before {
+      content: ""; position: absolute; top: 0; left: 26px;
+      width: 44px; height: 3px; border-radius: 0 0 99px 99px; background: var(--accent);
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+      box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 34px 70px -48px rgba(23,23,20,.55);
+    }
+
+    .app-card[hidden] { display: none; }
+
+    .app-card:target {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+      box-shadow: 0 1px 0 rgba(255,255,255,.9) inset,
+                  0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+                  0 34px 70px -48px rgba(23,23,20,.55);
+    }
+
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+
+    .app-icon {
+      width: 62px; height: 62px; flex: 0 0 auto; overflow: hidden;
+      border: 1px solid rgba(23,23,20,.08); border-radius: 17px; background: #fff;
+      box-shadow: 0 9px 22px -14px rgba(23,23,20,.45);
+    }
+
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    .card-head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+
+    .app-index {
+      color: #aaa79e; font-size: 11px; font-weight: 700;
+      letter-spacing: .1em; font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: .02em; white-space: nowrap; color: var(--accent-ink);
+      background: color-mix(in srgb, var(--accent) 16%, #fff);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .card-body { margin-top: 22px; }
+
+    .card-body h3 {
+      margin: 0; font-size: 23px; font-weight: 780;
+      line-height: 1.16; letter-spacing: -.04em;
+    }
+
+    .card-body .en {
+      margin: 5px 0 0; color: #a19e94; font-size: 10.5px;
+      font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+    }
+
+    .tagline {
+      margin: 12px 0 0; color: #4c4a43; font-size: 13.5px;
+      font-weight: 650; line-height: 1.55;
+    }
+
+    .summary {
+      margin: 9px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.72;
+    }
+
+    .feats { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+
+    .feats li {
+      position: relative; padding-left: 16px; color: #5d5b53;
+      font-size: 12px; line-height: 1.5;
+    }
+
+    .feats li::before {
+      content: ""; position: absolute; top: .52em; left: 2px;
+      width: 6px; height: 6px; border-radius: 2px;
+      background: color-mix(in srgb, var(--accent) 70%, #b9b6ac);
+    }
+
+    .specs {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+      margin: 20px 0 0; padding: 16px 0 0;
+      border-top: 1px solid rgba(23,23,20,.08);
+    }
+
+    .specs dt {
+      margin-bottom: 5px; color: #a19e94; font-size: 10px;
+      font-weight: 700; letter-spacing: .06em;
+    }
+
+    .specs dd {
+      margin: 0; overflow: hidden; color: #34332f; font-size: 12px;
+      font-weight: 700; line-height: 1.3; text-overflow: ellipsis;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    .card-foot { margin-top: auto; padding-top: 18px; }
+
+    .download-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; width: 100%; padding: 11px 12px 11px 17px;
+      border: 0; border-radius: 15px; background: var(--accent);
+      color: var(--accent-ink); cursor: pointer; text-align: left;
+      box-shadow: 0 12px 26px -18px var(--accent);
+      transition: filter .2s ease, transform .2s ease;
+    }
+
+    .download-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .download-btn:focus-visible,
+    .chip:focus-visible,
+    .search input:focus-visible,
+    .asset-link:focus-visible,
+    .mirror-row:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent, #2f6bff) 55%, #fff);
+      outline-offset: 3px;
+    }
+
+    .btn-label { display: grid; gap: 2px; min-width: 0; overflow: hidden; }
+
+    .btn-main { font-size: 13px; font-weight: 750; letter-spacing: -.01em; }
+
+    .btn-sub {
+      display: block; font-size: 10.5px; font-weight: 600; opacity: .72;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+
+    .btn-icon {
+      display: grid; place-items: center; width: 30px; height: 30px;
+      flex: 0 0 auto; border-radius: 10px; background: rgba(255,255,255,.18);
+    }
+
+    .btn-icon svg { width: 16px; height: 16px; }
+
+    .download-btn.is-pending {
+      background: #efece5; color: #86837a; box-shadow: none; cursor: default;
+    }
+
+    .download-btn.is-pending .btn-icon { background: rgba(23,23,20,.06); }
+    .download-btn.is-pending:hover { filter: none; transform: none; }
+
+    .link-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+      margin-top: 12px; padding-top: 12px;
+      border-top: 1px dashed rgba(23,23,20,.10);
+    }
+
+    .asset-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0; border: 0; background: none; color: #6f6c62;
+      font-size: 11.5px; font-weight: 650; text-decoration: none;
+      cursor: pointer; transition: color .16s ease;
+    }
+
+    .asset-link:hover { color: var(--ink); }
+    .asset-link svg { width: 12px; height: 12px; opacity: .7; flex: 0 0 auto; }
+    .asset-link .sz { opacity: .5; font-variant-numeric: tabular-nums; }
+
+    .empty {
+      display: none; padding: 70px 20px; border: 1px dashed var(--line-strong);
+      border-radius: var(--radius); color: #8b897f; text-align: center; font-size: 13px;
+    }
+
+    .empty.is-on { display: block; }
+
+    /* ---------- notes ---------- */
+    .notes {
+      margin-top: 46px; padding: 26px 28px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(255,253,249,.62);
+    }
+
+    .notes h2 { margin: 0 0 6px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+    .notes > p { margin: 0 0 20px; color: #8b897f; font-size: 12px; line-height: 1.7; }
+
+    .note-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; }
+
+    .note h3 {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 0 7px; font-size: 12.5px; font-weight: 750;
+    }
+
+    .note h3 svg { width: 14px; height: 14px; flex: 0 0 auto; color: #8b897f; }
+
+    .note p { margin: 0; color: #6f6c62; font-size: 11.5px; line-height: 1.72; }
+
+    .note code {
+      padding: 1px 5px; border-radius: 5px; background: rgba(23,23,20,.06);
+      font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px;
+    }
+
+    /* ---------- footer ---------- */
+    .footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; margin-top: 54px; padding: 22px 0 32px;
+      border-top: 1px solid var(--line); color: #8b897f;
+      font-size: 11px; font-weight: 600; line-height: 1.7;
+    }
+
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--ink); }
+    .footer span:last-child { font-variant-numeric: tabular-nums; text-align: right; }
+
+    /* ---------- download drawer ---------- */
+    .veil {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(23,23,20,.34); backdrop-filter: blur(3px);
+      opacity: 0; pointer-events: none; transition: opacity .22s ease;
+    }
+
+    .veil.is-on { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; z-index: 61; top: 0; right: 0; bottom: 0;
+      width: min(520px, 100%);
+      display: flex; flex-direction: column;
+      background: var(--surface); border-left: 1px solid var(--line);
+      box-shadow: -30px 0 80px -50px rgba(23,23,20,.6);
+      transform: translateX(102%); transition: transform .3s cubic-bezier(.22,.8,.28,1);
+    }
+
+    .drawer.is-on { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head h2 { margin: 0; font-size: 17px; font-weight: 780; letter-spacing: -.03em; }
+
+    .drawer-head p {
+      margin: 4px 0 0; color: #8b897f; font-size: 11.5px;
+      font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+
+    .drawer-close {
+      display: grid; place-items: center; width: 32px; height: 32px;
+      flex: 0 0 auto; border: 1px solid var(--line); border-radius: 10px;
+      background: #fff; color: #6d6a61; font-size: 16px; line-height: 1; cursor: pointer;
+    }
+
+    .drawer-close:hover { border-color: var(--line-strong); color: var(--ink); }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px 28px; }
+
+    .dl-primary {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; width: 100%; padding: 14px 16px;
+      border: 0; border-radius: 16px; background: var(--accent);
+      color: var(--accent-ink); text-decoration: none; cursor: pointer;
+      box-shadow: 0 14px 30px -20px var(--accent);
+    }
+
+    .dl-primary:hover { filter: brightness(1.06); }
+
+    .dl-primary .big { font-size: 14px; font-weight: 780; }
+    .dl-primary .small { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; opacity: .75; }
+
+    .dl-status {
+      display: flex; align-items: center; gap: 8px;
+      margin: 14px 0 0; color: #7c7a70; font-size: 11.5px; font-weight: 650;
+    }
+
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); animation: pulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%,100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+
+    .dl-group { margin: 22px 0 0; }
+
+    .dl-group h3 {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin: 0 0 9px; font-size: 11.5px; font-weight: 750;
+      letter-spacing: .02em; color: #57554d;
+    }
+
+    .dl-group h3 em {
+      font-style: normal; font-size: 10.5px; font-weight: 600;
+      color: #918e84; font-variant-numeric: tabular-nums;
+    }
+
+    .mirror-list { display: grid; gap: 1px; }
+
+    .mirror-row {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 9px 10px; border: 0; border-radius: 9px;
+      background: none; color: #55534b; font-size: 11.5px;
+      font-weight: 650; text-align: left; cursor: pointer;
+      transition: background .16s ease;
+    }
+
+    .mirror-row:hover { background: rgba(23,23,20,.05); }
+
+    .mirror-row[aria-current="true"] { background: rgba(23,23,20,.06); }
+
+    .mirror-dot {
+      width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%;
+      background: #cfccc2;
+    }
+
+    .mirror-row[data-state="fast"] .mirror-dot { background: #35b37e; }
+    .mirror-row[data-state="slow"] .mirror-dot { background: #e0a72c; }
+    .mirror-row[data-state="dead"] .mirror-dot { background: #d3574f; }
+
+    .mirror-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .mirror-ms {
+      flex: 0 0 auto; font-size: 10.5px; font-weight: 600;
+      color: #918e84; font-variant-numeric: tabular-nums;
+    }
+
+    .meta {
+      margin: 22px 0 0; padding: 14px 16px;
+      border: 1px solid rgba(23,23,20,.08); border-radius: 13px;
+      background: rgba(245,242,236,.6);
+    }
+
+    .meta dl { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 7px 12px; margin: 0; }
+    .meta dt { color: #a19e94; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; }
+
+    .meta dd {
+      margin: 0; color: #3f3d37; font-size: 11.5px; font-weight: 650;
+      word-break: break-all; font-variant-numeric: tabular-nums;
+    }
+
+    .meta dd code {
+      font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px;
+    }
+
+    .copy-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 9px;
+      background: #fff; color: #5d5b53; font-size: 11px;
+      font-weight: 650; cursor: pointer;
+    }
+
+    .copy-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 80;
+      padding: 10px 18px; border-radius: 999px;
+      background: rgba(23,23,20,.92); color: #fff;
+      font-size: 12px; font-weight: 650; opacity: 0; pointer-events: none;
+      transform: translate(-50%, 10px); transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1080px) {
+      .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 30px; }
+
+      .hero-side {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end; gap: 34px; padding-bottom: 0;
+      }
+
+      .hero-side > p { margin-bottom: 0; }
+      .hero-stats { padding-top: 0; border-top: 0; gap: 20px 28px; }
+      .search { max-width: none; }
+    }
+
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 34px, 560px); }
+
+      .topbar { padding: 18px 0; gap: 12px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .os-pill { padding: 8px 11px; font-size: 11px; }
+      .os-pill span { display: none; }
+
+      .hero { padding: 22px 0 40px; }
+      h1 { font-size: clamp(34px, 11.5vw, 56px); }
+      h1 span { white-space: normal; }
+
+      .hero-side { display: block; }
+      .hero-side > p { margin-bottom: 20px; font-size: 14px; }
+      .hero-stats { padding-top: 18px; border-top: 1px solid var(--line); }
+
+      .toolbar { gap: 10px; padding: 12px 0; margin-bottom: 16px; }
+
+      .chips {
+        flex-wrap: nowrap; overflow-x: auto; width: 100%;
+        padding-bottom: 4px; scrollbar-width: none;
+      }
+
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { padding: 8px 12px; font-size: 12px; }
+      .search { flex: 1 1 100%; max-width: none; margin-left: 0; }
+
+      .app-grid { grid-template-columns: 1fr; }
+      .app-card { padding: 21px; border-radius: 22px; }
+      .app-card::before { left: 21px; }
+
+      .notes { padding: 22px 20px; border-radius: 22px; }
+      .note-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      .drawer { width: 100%; border-left: 0; }
+      .drawer-head { padding: 18px 18px 14px; }
+      .drawer-body { padding: 16px 18px 24px; }
+
+      .footer { align-items: flex-start; flex-direction: column; margin-top: 38px; }
+      .footer span:last-child { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="软件下载中心">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/>
+          </svg>
+        </span>
+        <span>软件下载中心</span>
+      </a>
+      <div class="topbar-meta">
+        <a class="os-pill" href="https://github.com/{{REPO}}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a class="os-pill" href="https://github.com/{{REPO}}/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/>
+          </svg>
+          <span>全部 Release</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="kicker">SOFTWARE DOWNLOAD HUB</p>
+          <h1 id="page-title">全部软件，<br><span>一处下载</span></h1>
+        </div>
+        <div class="hero-side">
+          <p>安装包托管在 GitHub Release，页面自动探测国内加速线路，选最快的一条给你。每份文件都带 SHA-256。</p>
+          <div class="hero-stats" aria-label="下载信息">
+            <div class="stat"><strong>{{PRODUCT_COUNT}}</strong><span>款产品</span></div>
+            <div class="stat"><strong>{{ASSET_COUNT}}</strong><span>个安装包</span></div>
+            <div class="stat"><strong>{{TOTAL_SIZE}}</strong><span>安装包总计</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="apps-title">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="按分类筛选">{{CHIPS}}</div>
+          <div class="search" id="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input id="q" type="search" placeholder="搜索产品、功能或文件…" autocomplete="off" aria-label="搜索产品">
+            <button class="search-clear" type="button" id="clear" aria-label="清空搜索">×</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 id="apps-title">全部产品</h2>
+          <span id="count">共 {{PRODUCT_COUNT}} 款</span>
+        </div>
+
+        <div class="app-grid" id="grid">
+{{CARDS}}
+        </div>
+
+        <div class="empty" id="empty">没有匹配的产品，换个关键词或点「全部」。</div>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">下载与安装</h2>
+        <p>下载走 GitHub Release，页面会并发探测加速节点；节点挂掉会自动跳过。</p>
+        <div class="note-grid">
+          <div class="note">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.6 10.4 4.5v7H3V5.6Zm0 12.8 7.4 1.1v-7H3v5.9Zm8.7 1.3L21 21V12.6h-9.3v7.1Zm0-15.4v7H21V3L11.7 4.3Z"/>
+              </svg>
+              Windows 安装包
+            </h3>
+            <p>下载 <code>.exe</code> 后双击，按向导下一步。IP爆款大师分发的是 internal 构建包。</p>
+          </div>
+          <div class="note">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>
+              </svg>
+              Android 安装包
+            </h3>
+            <p>IM客服的 <code>.apk</code> 传到手机后点击安装，系统提示时允许「安装未知应用」。包为 arm64-v8a。</p>
+          </div>
+          <div class="note">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16v13H4z"/><path d="M4 7l2-3h12l2 3"/><path d="M9 12h6"/>
+              </svg>
+              免安装 ZIP
+            </h3>
+            <p>Manta配音助手为绿色包：解压后运行 <code>Manta配音助手.exe</code>。模型与 Python 运行时已内置。7.6 GB 的整包在 Release 里拆成 5 卷。</p>
+          </div>
+          <div class="note">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17v3h16v-3"/>
+              </svg>
+              模型数据包
+            </h3>
+            <p>画布 OS 的 <code>manta-data.zip</code> 解压后，在「设置 → 模型 → 本地模型与下载 → 导入位置」把路径改成解压目录。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>共 {{PRODUCT_COUNT}} 款产品 · {{ASSET_COUNT}} 个安装包 · {{TOTAL_SIZE}}</span>
+      <span>构建于 {{BUILD_DATE}} · <a href="data/catalog.json">catalog.json</a></span>
+    </footer>
+  </div>
+
+  <div class="veil" id="veil"></div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-title">下载</h2>
+        <p id="drawer-sub"></p>
+      </div>
+      <button class="drawer-close" type="button" id="drawer-close" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <a class="dl-primary" id="dl-primary" href="#" download>
+        <span>
+          <span class="big" id="dl-name">下载</span>
+          <span class="small" id="dl-meta"></span>
+        </span>
+        <span class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+          </svg>
+        </span>
+      </a>
+      <p class="dl-status" id="dl-status"><span class="pulse" aria-hidden="true"></span><span id="dl-status-text">正在测速…</span></p>
+
+      <div class="dl-group">
+        <h3>下载线路 <em id="mirror-count"></em></h3>
+        <div class="mirror-list" id="mirror-list"></div>
+      </div>
+
+      <div class="meta">
+        <dl>
+          <dt>文件</dt><dd id="meta-file">-</dd>
+          <dt>大小</dt><dd id="meta-size">-</dd>
+          <dt>SHA-256</dt><dd><code id="meta-sha">-</code></dd>
+        </dl>
+        <div class="copy-row">
+          <button class="copy-btn" type="button" id="copy-link">复制下载链接</button>
+          <button class="copy-btn" type="button" id="copy-sha">复制 SHA-256</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var CATALOG = {{CATALOG_JSON}};
+    var RACE_TIMEOUT_MS = 9000;      // 单节点最长等待
+    var RACE_WINDOW_MS = 6500;       // 测速总窗口，到点就用当前最快的
+    var PROBE_BYTES = 65536;         // 只读 64 KB 估算吞吐
+
+    /* GitHub 加速前缀，由 tools/build.py 从 data/mirrors.json 注入。
+       挂掉的节点会在探测阶段被标记为 dead，不会参与选优。 */
+    var MIRRORS = {{MIRROR_JSON}};
+
+    var PREF_KEY = 'fiime.mirror.pref';
+
+    var grid = document.getElementById('grid');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.app-card'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var q = document.getElementById('q');
+    var search = document.getElementById('search');
+    var clear = document.getElementById('clear');
+    var empty = document.getElementById('empty');
+    var count = document.getElementById('count');
+    var toast = document.getElementById('toast');
+    var veil = document.getElementById('veil');
+    var drawer = document.getElementById('drawer');
+    var drawerTitle = document.getElementById('drawer-title');
+    var drawerSub = document.getElementById('drawer-sub');
+    var dlPrimary = document.getElementById('dl-primary');
+    var dlName = document.getElementById('dl-name');
+    var dlMeta = document.getElementById('dl-meta');
+    var dlStatus = document.getElementById('dl-status-text');
+    var mirrorList = document.getElementById('mirror-list');
+    var mirrorCount = document.getElementById('mirror-count');
+    var metaFile = document.getElementById('meta-file');
+    var metaSize = document.getElementById('meta-size');
+    var metaSha = document.getElementById('meta-sha');
+    var toastTimer = null;
+    var activeCat = 'all';
+    var session = null;   // 当前抽屉对应的下载会话
+
+    /* ---------- 工具 ---------- */
+    function human(n) {
+      if (!n || n < 0) return '-';
+      var u = ['B', 'KB', 'MB', 'GB'], v = n, i = 0;
+      while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+      return (i === 0 ? Math.round(v) : (v < 100 ? v.toFixed(1) : Math.round(v))) + ' ' + u[i];
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('is-on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 1700);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy') ? resolve() : reject(new Error('copy')); }
+        catch (err) { reject(err); }
+        document.body.removeChild(ta);
+      });
+    }
+
+    function buildUrl(prefix, assetUrl) {
+      return prefix ? prefix + assetUrl : assetUrl;
+    }
+
+    function readPref() {
+      try { return localStorage.getItem(PREF_KEY); } catch (e) { return null; }
+    }
+
+    function writePref(value) {
+      try { localStorage.setItem(PREF_KEY, value); } catch (e) { /* 隐私模式忽略 */ }
+    }
+
+    /* ---------- 筛选 ---------- */
+    function applyFilter() {
+      var term = (q.value || '').trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var okCat = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+        var okTerm = !term || (card.getAttribute('data-text') || '').indexOf(term) !== -1;
+        var ok = okCat && okTerm;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      empty.classList.toggle('is-on', shown === 0);
+      count.textContent = shown === cards.length
+        ? '共 ' + cards.length + ' 款'
+        : '显示 ' + shown + ' / ' + cards.length;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeCat = chip.getAttribute('data-cat');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        applyFilter();
+      });
+    });
+
+    q.addEventListener('input', function () {
+      search.classList.toggle('has-value', q.value.length > 0);
+      applyFilter();
+    });
+
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        q.value = '';
+        search.classList.remove('has-value');
+        applyFilter();
+      }
+    });
+
+    clear.addEventListener('click', function () {
+      q.value = '';
+      search.classList.remove('has-value');
+      q.focus();
+      applyFilter();
+    });
+
+    /* ---------- 抽屉 ---------- */
+    function openDrawer(productId, assetName) {
+      var product = null;
+      for (var i = 0; i < CATALOG.products.length; i++) {
+        if (CATALOG.products[i].id === productId) { product = CATALOG.products[i]; break; }
+      }
+      if (!product) return;
+
+      var file = null;
+      for (var j = 0; j < product.files.length; j++) {
+        if (product.files[j].name === assetName) { file = product.files[j]; break; }
+      }
+      if (!file) return;
+
+      drawerTitle.textContent = product.name;
+      drawerSub.textContent = product.version + ' · ' + (file.platform || product.platform || 'Windows');
+      dlName.textContent = file.name;
+      dlMeta.textContent = human(file.size) + ' · ' + (file.arch || '');
+      dlPrimary.setAttribute('href', file.url);
+      dlPrimary.setAttribute('download', file.name);
+      metaFile.textContent = file.name;
+      metaSize.textContent = human(file.size) + ' (' + file.size.toLocaleString() + ' 字节)';
+      metaSha.textContent = file.sha256 || '未记录';
+
+      drawer.style.setProperty('--accent', product.accent || '#2F6BFF');
+      drawer.style.setProperty('--accent-ink', product.accentInk || '#FFFFFF');
+
+      session = { product: product, file: file, nodes: [], best: null, settled: false };
+      renderMirrors();
+      race();
+
+      veil.classList.add('is-on');
+      drawer.classList.add('is-on');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('drawer-close').focus();
+    }
+
+    function closeDrawer() {
+      veil.classList.remove('is-on');
+      drawer.classList.remove('is-on');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (session) session.settled = true;   // 停掉还在跑的测速
+      session = null;
+    }
+
+    veil.addEventListener('click', closeDrawer);
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('is-on')) closeDrawer();
+    });
+
+    /* ---------- 测速 ---------- */
+    function renderMirrors() {
+      mirrorList.innerHTML = '';
+      if (!session) return;
+      session.nodes.forEach(function (node, index) {
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'mirror-row';
+        row.setAttribute('data-index', String(index));
+        row.setAttribute('aria-current', 'false');
+        row.innerHTML = '<span class="mirror-dot"></span>' +
+                        '<span class="mirror-name"></span>' +
+                        '<span class="mirror-ms">—</span>';
+        row.querySelector('.mirror-name').textContent = node.host;
+        row.addEventListener('click', function () {
+          if (!session) return;
+          selectNode(node, true);
+        });
+        mirrorList.appendChild(row);
+        node.el = row;
+      });
+      mirrorCount.textContent = session.nodes.length + ' 条';
+    }
+
+    function selectNode(node, manual) {
+      if (!session) return;
+      session.best = node;
+      dlPrimary.setAttribute('href', node.url);
+      dlStatus.textContent = (node.direct ? 'GitHub 直连' : node.host) +
+        (node.ms ? ' · ' + node.ms + 'ms' : '') + (manual ? '（手动选择）' : '（自动）');
+      session.nodes.forEach(function (n) {
+        if (n.el) n.el.setAttribute('aria-current', String(n === node));
+      });
+      if (manual) {
+        writePref(node.direct ? 'direct' : node.host);
+        showToast('已切换到 ' + node.host);
+      }
+    }
+
+    function probe(node) {
+      var started = Date.now();
+      var opts = {
+        cache: 'no-store',
+        headers: { Range: 'bytes=0-' + (PROBE_BYTES - 1) }
+      };
+      if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
+        opts.signal = AbortSignal.timeout(RACE_TIMEOUT_MS);
+      }
+      return fetch(node.url, opts)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then(function (buf) {
+          var cost = Math.max(Date.now() - started, 1);
+          node.ms = cost;
+          node.speed = buf.byteLength / cost;
+          if (node.el) {
+            node.el.setAttribute('data-state', cost < 1500 ? 'fast' : 'slow');
+            node.el.querySelector('.mirror-ms').textContent = cost + 'ms';
+          }
+          return node;
+        })
+        .catch(function () {
+          node.dead = true;
+          if (node.el) {
+            node.el.setAttribute('data-state', 'dead');
+            node.el.querySelector('.mirror-ms').textContent = '不可用';
+          }
+          return null;
+        });
+    }
+
+    function race() {
+      if (!session) return;
+      var file = session.file;
+
+      session.nodes = MIRRORS.map(function (m) {
+        return {
+          host: m.host,
+          direct: !!m.direct,
+          url: buildUrl(m.prefix, file.url),
+          ms: 0,
+          dead: false
+        };
+      });
+      renderMirrors();
+      dlStatus.textContent = '正在测速…';
+
+      var pref = readPref();
+      var fixed = null;
+      if (pref === 'direct') fixed = session.nodes.filter(function (n) { return n.direct; })[0];
+      else if (pref) fixed = session.nodes.filter(function (n) { return n.host === pref; })[0];
+      if (fixed) {
+        selectNode(fixed, false);
+        dlStatus.textContent = '使用上次选择：' + fixed.host;
+        probe(fixed);   // 仍探一次，好显示延迟
+        return;
+      }
+
+      var mySession = session;
+      var settled = false;
+
+      function settle() {
+        if (settled || mySession !== session) return;
+        settled = true;
+        var alive = mySession.nodes.filter(function (n) { return !n.dead && n.speed; });
+        if (alive.length) {
+          alive.sort(function (a, b) { return b.speed - a.speed; });
+          selectNode(alive[0], false);
+        } else {
+          selectNode(mySession.nodes[0], false);
+          dlStatus.textContent = '加速节点均不可用，已回落到 GitHub 直连';
+        }
+      }
+
+      setTimeout(settle, RACE_WINDOW_MS);
+
+      session.nodes.forEach(function (node) {
+        probe(node).then(function (ok) {
+          if (mySession !== session || !ok) return;
+          if (!settled && ok.speed) {
+            // 拿到第一个可用节点就先挂上去，用户不用等整个窗口
+            if (!mySession.best || mySession.best.dead) selectNode(ok, false);
+          }
+        });
+      });
+    }
+
+    /* ---------- 事件绑定 ---------- */
+    grid.addEventListener('click', function (e) {
+      var trigger = e.target.closest('[data-download]');
+      if (!trigger) return;
+      e.preventDefault();
+      openDrawer(trigger.getAttribute('data-download'), trigger.getAttribute('data-asset'));
+    });
+
+    document.getElementById('copy-link').addEventListener('click', function () {
+      if (!session) return;
+      var url = (session.best && session.best.url) || session.file.url;
+      copyText(url).then(function () { showToast('链接已复制'); },
+                         function () { showToast('复制失败，请手动选中'); });
+    });
+
+    document.getElementById('copy-sha').addEventListener('click', function () {
+      if (!session || !session.file.sha256) return;
+      copyText(session.file.sha256).then(function () { showToast('SHA-256 已复制'); },
+                                         function () { showToast('复制失败，请手动选中'); });
+    });
+
+    applyFilter();
+  })();
+  </script>
+</body>
+</html>

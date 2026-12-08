@@ -1,0 +1,13 @@
+# 构建产物由 CI 生成，但提交一份方便直接开 Pages
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# 本地临时
+.cache/
+dist/
+*.part
+!*.zip.part*

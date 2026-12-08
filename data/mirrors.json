@@ -1,0 +1,26 @@
+{
+  "$comment": "GitHub 加速前缀候选。prefix 为空串表示直连。页面会并发探测，按实测吞吐挑最快的一条；挂掉的节点自动跳过。tools/mirrors.py --check 可离线体检这张表。",
+  "format": 1,
+  "prefixes": [
+    { "host": "直连 GitHub", "prefix": "", "direct": true },
+    { "host": "ghfast.top", "prefix": "https://ghfast.top/" },
+    { "host": "gh-proxy.com", "prefix": "https://gh-proxy.com/" },
+    { "host": "ghproxy.net", "prefix": "https://ghproxy.net/" },
+    { "host": "ghproxy.icu", "prefix": "https://ghproxy.icu/" },
+    { "host": "gh.llkk.cc", "prefix": "https://gh.llkk.cc/" },
+    { "host": "ghfile.geekertao.top", "prefix": "https://ghfile.geekertao.top/" },
+    { "host": "gh.xxooo.cf", "prefix": "https://gh.xxooo.cf/" },
+    { "host": "gh-proxy.cc", "prefix": "https://gh-proxy.cc/" },
+    { "host": "ghps.cc", "prefix": "https://ghps.cc/" },
+    { "host": "hub.gitmirror.com", "prefix": "https://hub.gitmirror.com/" },
+    { "host": "github.moeyy.xyz", "prefix": "https://github.moeyy.xyz/" },
+    { "host": "gh-proxy.top", "prefix": "https://gh-proxy.top/" },
+    { "host": "ghproxy.cfd", "prefix": "https://ghproxy.cfd/" },
+    { "host": "gh.7lk.cn", "prefix": "https://gh.7lk.cn/" },
+    { "host": "ghproxy.cn", "prefix": "https://ghproxy.cn/" },
+    { "host": "gh.20010221.xyz", "prefix": "https://gh.20010221.xyz/" },
+    { "host": "gh.ysicing.net", "prefix": "https://gh.ysicing.net/" },
+    { "host": "gitproxy.click", "prefix": "https://gitproxy.click/" },
+    { "host": "gh-proxy.llyke.com", "prefix": "https://gh-proxy.llyke.com/" }
+  ]
+}

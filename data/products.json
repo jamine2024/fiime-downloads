@@ -1,0 +1,382 @@
+{
+  "$comment": "唯一数据源。改这里 → python tools/build.py。files[].local 是本地归档相对路径，上传时由 tools/publish.py 使用；上传后 release 字段由脚本回填。",
+  "repo": "jamine2024/fiime-downloads",
+  "siteUrl": "https://jamine2024.github.io/fiime-downloads/",
+  "generatedAt": "2026-12-08",
+  "categories": [
+    { "id": "all", "label": "全部" },
+    { "id": "ai", "label": "AI 助手" },
+    { "id": "create", "label": "内容创作" },
+    { "id": "voice", "label": "声音与配音" },
+    { "id": "service", "label": "客服与知识库" },
+    { "id": "tool", "label": "效率工具" }
+  ],
+  "products": [
+    {
+      "id": "roundtable",
+      "name": "圆桌AI",
+      "en": "FiimeAI Roundtable",
+      "tagline": "多角色 AI 圆桌，把一个问题辩到底",
+      "version": "0.1.0",
+      "cat": "ai",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/roundtable.svg",
+      "accent": "#4F4BE0",
+      "accentInk": "#FFFFFF",
+      "status": "ready",
+      "summary": "战略家、操盘手、破局者、史学家、魔鬼代言人五个角色轮流发言，多轮辩论后给出结论。会话与用量落在本机 SQLite。",
+      "highlights": [
+        "五个角色各自带立场与发言风格，按轮次交替",
+        "可选角色组合与最大轮次，1–3 轮可控",
+        "可选联网检索开关",
+        "会话、消息、用量记录存本地 data.db"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "FiimeAI-Roundtable_0.1.0_x64-setup.exe",
+          "local": "product/圆桌AI/FiimeAI-Roundtable_0.1.0_x64-setup.exe",
+          "tag": "v0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "im-kefu",
+      "name": "IM客服",
+      "en": "IM Kefu",
+      "tagline": "微信生态智能客服，机器人先答，转人工兜底",
+      "version": "1.1.0+11",
+      "cat": "service",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/im-kefu.png",
+      "accent": "#2F6BFF",
+      "accentInk": "#FFFFFF",
+      "status": "ready",
+      "summary": "依托微信开放客服平台，把公众号、小程序、H5、开放 API 收进同一个知识库与同一条对话链路。",
+      "highlights": [
+        "常见问题 7×24 自动应答，答不了的一键转人工",
+        "文档上传即问答，大模型处理复杂提问",
+        "订单查询、物流追踪、预约登记接业务系统",
+        "用户标签、定向推送、热门问题与未命中分析"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "IM客服_1.1.0+11_x64-setup.exe",
+          "local": "product/IM客服/IM客服_1.1.0+11_x64-setup.exe",
+          "tag": "v1.1.0"
+        },
+        {
+          "kind": "installer",
+          "label": "Android 安装包",
+          "name": "IM客服_1.0.0(1000011)_arm64.apk",
+          "local": "product/IM客服/IM客服_1.0.0(1000011)_arm64.apk",
+          "platform": "Android",
+          "arch": "arm64-v8a",
+          "tag": "v1.1.0"
+        },
+        {
+          "kind": "doc",
+          "label": "产品说明",
+          "name": "IM客服-产品说明-2026-11-14.pptx",
+          "local": "product/IM客服/IM客服-产品说明-2026-11-14.pptx",
+          "tag": "v1.1.0"
+        },
+        {
+          "kind": "doc",
+          "label": "软件说明",
+          "name": "IM客服软件说明.txt",
+          "local": "product/IM客服/IM客服软件说明.txt",
+          "tag": "v1.1.0"
+        }
+      ]
+    },
+    {
+      "id": "ip-master",
+      "name": "IP爆款大师",
+      "en": "MantaIP",
+      "tagline": "数字人短视频流水线，不出镜也能稳定更新",
+      "version": "1.0.37",
+      "cat": "create",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/ip-master.png",
+      "accent": "#2FD9CE",
+      "accentInk": "#0E211F",
+      "status": "ready",
+      "badge": "内部版",
+      "summary": "学对标、改文案、克隆声音、数字人出镜、网感剪辑、标题封面、一键发布，七步都在本地工作台完成。",
+      "highlights": [
+        "5–30 秒参考音频克隆音色，逐字稿对齐",
+        "人物形象一次保存，任务之间反复调用",
+        "22 种字幕定义、10 种标题样式、43 首系统 BGM",
+        "84 套封面模板，抖音 / 快手 / 小红书独立账号发布"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "IP爆款大师-1.0.37-win-x64-internal-setup.exe",
+          "local": "product/IP爆款大师/IP爆款大师-1.0.37-win-x64-internal-setup.exe",
+          "tag": "v1.0.37"
+        },
+        {
+          "kind": "doc",
+          "label": "数字人产品说明",
+          "name": "IP爆款大师-数字人产品说明.pdf",
+          "local": "product/IP爆款大师/IP爆款大师 · 数字人产品说明.pdf",
+          "tag": "v1.0.37"
+        },
+        {
+          "kind": "doc",
+          "label": "功能图文说明",
+          "name": "IP爆款大师-产品功能图文说明.pptx",
+          "local": "product/IP爆款大师/IP爆款大师-产品功能图文说明.pptx",
+          "tag": "v1.0.37"
+        }
+      ]
+    },
+    {
+      "id": "manta-voice",
+      "name": "Manta配音助手",
+      "en": "Manta Batch Voice",
+      "tagline": "长文本批量配音，音色一次克隆反复用",
+      "version": "0.1.0",
+      "cat": "voice",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/manta-voice.png",
+      "accent": "#1473E6",
+      "accentInk": "#FFFFFF",
+      "status": "ready",
+      "badge": "免安装",
+      "splitTip": "5 卷放进同一目录，双击「合并.bat」还原完整 ZIP；SHA-256 见分卷校验值。",
+      "summary": "本地跑 LongCat-AudioDiT-1B，把 CSV / Excel / TXT / Markdown 文稿整批转成 24 kHz 音频，模型与运行时随包内置。",
+      "highlights": [
+        "10–30 秒参考音频 + 逐字稿建立音色",
+        "批量导入文稿，按行拆段、指定音色",
+        "WAV / MP3 输出，批次清单与日志可回溯",
+        "全程离线，文稿只写本地 SQLite"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "免安装包 ZIP",
+          "name": "Manta配音助手-0.1.0-x64-portable.zip",
+          "local": "product/Manta配音助手/Manta配音助手-0.1.0-x64-portable.zip",
+          "tag": "voice-v0.1.0",
+          "parts": 5,
+          "partSizeMb": 1600
+        },
+        {
+          "kind": "doc",
+          "label": "产品说明 PDF",
+          "name": "Manta配音助手-产品说明-v0.1.0.pdf",
+          "local": "product/Manta配音助手/Manta配音助手-产品说明-v0.1.0.pdf",
+          "tag": "voice-v0.1.0"
+        },
+        {
+          "kind": "doc",
+          "label": "使用说明 PDF",
+          "name": "Manta配音助手-使用说明-v0.1.0.pdf",
+          "local": "product/Manta配音助手/Manta配音助手-使用说明-v0.1.0.pdf",
+          "tag": "voice-v0.1.0"
+        },
+        {
+          "kind": "doc",
+          "label": "合并脚本",
+          "name": "合并.bat",
+          "local": "product/Manta配音助手/分卷/合并.bat",
+          "tag": "voice-v0.1.0"
+        },
+        {
+          "kind": "doc",
+          "label": "分卷校验值",
+          "name": "SHA256SUMS.txt",
+          "local": "product/Manta配音助手/分卷/SHA256SUMS.txt",
+          "tag": "voice-v0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "manta-video",
+      "name": "Manta视频下载助手",
+      "en": "Manta Video Downloader",
+      "tagline": "七个平台的图集与视频，一次排队下完",
+      "version": "25.12.3",
+      "cat": "tool",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/manta-video.png",
+      "accent": "#1D7BFF",
+      "accentInk": "#FFFFFF",
+      "status": "ready",
+      "summary": "粘贴抖音、快手、B站、小红书、TikTok、YouTube 的作品链接，按设定分辨率批量落到本地目录。",
+      "highlights": [
+        "7 个平台，图集与视频统一入库",
+        "4K / 2K / 1080p / 720p / 540p 分辨率可选",
+        "批量粘贴链接排队，失败项单独重试",
+        "下载目录、并发数、命名规则可配置"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "Manta视频下载助手-Setup-25.12.3.exe",
+          "local": "product/Manta视频下载助手/Manta视频下载助手-Setup-25.12.3.exe",
+          "tag": "v25.12.3"
+        },
+        {
+          "kind": "doc",
+          "label": "产品说明",
+          "name": "Manta视频下载助手-产品说明-v25.12.3.pdf",
+          "local": "product/Manta视频下载助手/Manta视频下载助手-产品说明-v25.12.3.pdf",
+          "tag": "v25.12.3"
+        },
+        {
+          "kind": "doc",
+          "label": "使用说明",
+          "name": "Manta视频下载助手-使用说明-v25.12.3.pdf",
+          "local": "product/Manta视频下载助手/Manta视频下载助手-使用说明-v25.12.3.pdf",
+          "tag": "v25.12.3"
+        }
+      ]
+    },
+    {
+      "id": "canvas-os",
+      "name": "MantaAI 画布 OS",
+      "en": "MantaAI Canvas OS",
+      "tagline": "总控台 + 账号矩阵 + 可视化工作流",
+      "version": "1.0.27",
+      "cat": "create",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/canvas-os.png",
+      "accent": "#4DE3C8",
+      "accentInk": "#0B1A18",
+      "status": "ready",
+      "summary": "把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。",
+      "highlights": [
+        "51 个可接入平台，5 个可直接发布",
+        "39 个节点、160 个节点类型，工作流可视化编排",
+        "账号按用途分池，登录状态与有效期可查",
+        "本地模型离线推理，数据留在本机"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "MantaAI_1.0.27_x64_Setup.exe",
+          "local": "product/MantaAI画布OS/MantaAI_1.0.27_x64_Setup.exe",
+          "tag": "v1.0.27"
+        },
+        {
+          "kind": "data",
+          "label": "本地模型数据包",
+          "name": "manta-data.zip",
+          "local": "product/MantaAI画布OS/模型数据包/manta-data.zip",
+          "tag": "v1.0.27"
+        },
+        {
+          "kind": "doc",
+          "label": "产品宣传说明书",
+          "name": "MantaAI产品宣传说明书.pdf",
+          "local": "product/MantaAI画布OS/MantaAI产品宣传说明书.pdf",
+          "tag": "v1.0.27"
+        },
+        {
+          "kind": "doc",
+          "label": "商业助手产品说明",
+          "name": "MantaAI商业助手-产品说明.pptx",
+          "local": "product/MantaAI画布OS/MantaAI商业助手-产品说明.pptx",
+          "tag": "v1.0.27"
+        },
+        {
+          "kind": "doc",
+          "label": "模型包导入说明",
+          "name": "使用方案.txt",
+          "local": "product/MantaAI画布OS/模型数据包/使用方案.txt",
+          "tag": "v1.0.27"
+        }
+      ]
+    },
+    {
+      "id": "okb",
+      "name": "OKB 知识库",
+      "en": "okb",
+      "tagline": "企业文档知识库，每个回答都带原文出处",
+      "version": "0.3.0",
+      "cat": "service",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/okb.svg",
+      "accent": "#0F7B6C",
+      "accentInk": "#FFFFFF",
+      "status": "ready",
+      "summary": "单机与局域网两种模式。文档统一导入，检索与问答在内网完成，回答附带引用并可跳回原文。",
+      "highlights": [
+        "单机即开即用，服务器模式支持部门与权限",
+        "回答逐字流式输出，引用折叠可展开",
+        "树形分类，检索可限定本节点及子集",
+        "审核、用户、部门管理与审计记录"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "okb_0.3.0_x64-setup.exe",
+          "local": "product/OKB知识库/okb_0.3.0_x64-setup.exe",
+          "tag": "v0.3.0"
+        },
+        {
+          "kind": "doc",
+          "label": "用户图文说明",
+          "name": "okb-user-guide.pdf",
+          "local": "product/OKB知识库/okb-user-guide.pdf",
+          "tag": "v0.3.0"
+        }
+      ]
+    },
+    {
+      "id": "fiime-tts",
+      "name": "FiimeTTS",
+      "en": "FiimeTTS",
+      "tagline": "文字转语音，预设、克隆、声音设计三选一",
+      "version": "1.0.0",
+      "cat": "voice",
+      "platform": "Windows",
+      "arch": "x64",
+      "icon": "assets/icons/fiime-tts.png",
+      "accent": "#F26A1B",
+      "accentInk": "#FFFFFF",
+      "status": "ready",
+      "summary": "输入文本选音色就出成品；也可以用一段自己的录音建克隆音色，或按场景描述生成专属声音。",
+      "highlights": [
+        "官方预设一键试听，中英文男声女声齐备",
+        "录音或上传素材建克隆音色，反复调用",
+        "文字描述场景生成音色，带情绪与节奏",
+        "风格指令微调语气，结果可回放可导出"
+      ],
+      "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "FiimeTTS_1.0.0_x64-setup.exe",
+          "local": "product/TTS配音工具/FiimeTTS_1.0.0_x64-setup.exe",
+          "tag": "v1.0.0"
+        },
+        {
+          "kind": "doc",
+          "label": "功能说明文档",
+          "name": "FiimeTTS-软件功能说明文档.pdf",
+          "local": "product/TTS配音工具/软件功能说明文档.pdf",
+          "tag": "v1.0.0"
+        }
+      ]
+    }
+  ]
+}

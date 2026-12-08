@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "repo": "jamine2024/fiime-downloads",
+  "generatedAt": "2026-12-08T15:20:20Z",
+  "products": [
+    {
+      "id": "roundtable",
+      "name": "圆桌AI",
+      "en": "FiimeAI Roundtable",
+      "version": "0.1.0",
+      "category": "ai",
+      "tagline": "多角色 AI 圆桌，把一个问题辩到底",
+      "summary": "战略家、操盘手、破局者、史学家、魔鬼代言人五个角色轮流发言，多轮辩论后给出结论。会话与用量落在本机 SQLite。",
+      "files": []
+    },
+    {
+      "id": "im-kefu",
+      "name": "IM客服",
+      "en": "IM Kefu",
+      "version": "1.1.0+11",
+      "category": "service",
+      "tagline": "微信生态智能客服，机器人先答，转人工兜底",
+      "summary": "依托微信开放客服平台，把公众号、小程序、H5、开放 API 收进同一个知识库与同一条对话链路。",
+      "files": []
+    },
+    {
+      "id": "ip-master",
+      "name": "IP爆款大师",
+      "en": "MantaIP",
+      "version": "1.0.37",
+      "category": "create",
+      "tagline": "数字人短视频流水线，不出镜也能稳定更新",
+      "summary": "学对标、改文案、克隆声音、数字人出镜、网感剪辑、标题封面、一键发布，七步都在本地工作台完成。",
+      "files": []
+    },
+    {
+      "id": "manta-voice",
+      "name": "Manta配音助手",
+      "en": "Manta Batch Voice",
+      "version": "0.1.0",
+      "category": "voice",
+      "tagline": "长文本批量配音，音色一次克隆反复用",
+      "summary": "本地跑 LongCat-AudioDiT-1B，把 CSV / Excel / TXT / Markdown 文稿整批转成 24 kHz 音频，模型与运行时随包内置。",
+      "files": []
+    },
+    {
+      "id": "manta-video",
+      "name": "Manta视频下载助手",
+      "en": "Manta Video Downloader",
+      "version": "25.12.3",
+      "category": "tool",
+      "tagline": "七个平台的图集与视频，一次排队下完",
+      "summary": "粘贴抖音、快手、B站、小红书、TikTok、YouTube 的作品链接，按设定分辨率批量落到本地目录。",
+      "files": []
+    },
+    {
+      "id": "canvas-os",
+      "name": "MantaAI 画布 OS",
+      "en": "MantaAI Canvas OS",
+      "version": "1.0.27",
+      "category": "create",
+      "tagline": "总控台 + 账号矩阵 + 可视化工作流",
+      "summary": "把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。",
+      "files": []
+    },
+    {
+      "id": "okb",
+      "name": "OKB 知识库",
+      "en": "okb",
+      "version": "0.3.0",
+      "category": "service",
+      "tagline": "企业文档知识库，每个回答都带原文出处",
+      "summary": "单机与局域网两种模式。文档统一导入，检索与问答在内网完成，回答附带引用并可跳回原文。",
+      "files": []
+    },
+    {
+      "id": "fiime-tts",
+      "name": "FiimeTTS",
+      "en": "FiimeTTS",
+      "version": "1.0.0",
+      "category": "voice",
+      "tagline": "文字转语音，预设、克隆、声音设计三选一",
+      "summary": "输入文本选音色就出成品；也可以用一段自己的录音建克隆音色，或按场景描述生成专属声音。",
+      "files": []
+    }
+  ]
+}
