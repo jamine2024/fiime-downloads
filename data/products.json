@@ -2,6 +2,8 @@
   "$comment": "唯一数据源。改这里 → python tools/build.py。files[].local 是本地归档相对路径，上传时由 tools/publish.py 使用；上传后 release 字段由脚本回填。",
   "repo": "jamine2024/fiime-downloads",
   "siteUrl": "https://jamine2024.github.io/fiime-downloads/",
+  "siteName": "数序星软件下载中心",
+  "siteShort": "数序星",
   "generatedAt": "2026-12-08",
   "categories": [
     {

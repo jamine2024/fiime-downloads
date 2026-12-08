@@ -322,6 +322,8 @@ def main() -> int:
     page = page.replace("{{BUILD_DATE}}", dt.date.today().isoformat())
     page = page.replace("{{REPO}}", cfg["repo"])
     page = page.replace("{{SITE_URL}}", cfg.get("siteUrl", ""))
+    page = page.replace("{{SITE_NAME}}", cfg.get("siteName", "软件下载中心"))
+    page = page.replace("{{SITE_SHORT}}", cfg.get("siteShort", "下载中心"))
     page = page.replace("{{MIRROR_JSON}}", json.dumps(mirrors.get("prefixes", []), ensure_ascii=False, separators=(",", ":")))
     page = page.replace("{{CATALOG_JSON}}", json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
 
