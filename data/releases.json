@@ -62,6 +62,20 @@
       "id": 473965377,
       "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v1.0.27",
       "assets": {
+        "MantaAI_1.0.27_x64_Setup.exe": {
+          "name": "MantaAI_1.0.27_x64_Setup.exe",
+          "size": 870441984,
+          "sha256": "242519601a4d4c00431b94a681e7c53be47ace9c18df30b9dee0b75ac37712a6",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI_1.0.27_x64_Setup.exe",
+          "part": false
+        },
+        "manta-data.zip": {
+          "name": "manta-data.zip",
+          "size": 829570153,
+          "sha256": "e0472be1a6fce86e0d86a3fdbdb96a013264b6deb5a0a2f7fe350cfb2d70851c",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/manta-data.zip",
+          "part": false
+        },
         "MantaAI-Product-Brief.pdf": {
           "name": "MantaAI-Product-Brief.pdf",
           "size": 1145199,
@@ -178,6 +192,8 @@
     },
     "voice-v0.1.0": {
       "tag": "voice-v0.1.0",
+      "id": 474024593,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/voice-v0.1.0",
       "assets": {
         "Manta-Voice-Product-v0.1.0.pdf": {
           "name": "Manta-Voice-Product-v0.1.0.pdf",
@@ -193,9 +209,7 @@
           "url": "https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Guide-v0.1.0.pdf",
           "part": false
         }
-      },
-      "id": 474024593,
-      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/voice-v0.1.0"
+      }
     }
   }
 }

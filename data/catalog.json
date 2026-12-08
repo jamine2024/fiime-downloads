@@ -1,7 +1,7 @@
 {
   "format": 1,
   "repo": "jamine2024/fiime-downloads",
-  "generatedAt": "2026-12-08T17:14:18Z",
+  "generatedAt": "2026-12-08T17:37:09Z",
   "products": [
     {
       "id": "roundtable",
@@ -197,6 +197,26 @@
       "tagline": "总控台 + 账号矩阵 + 可视化工作流",
       "summary": "把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。",
       "files": [
+        {
+          "kind": "installer",
+          "label": "Windows 安装包",
+          "name": "MantaAI_1.0.27_x64_Setup.exe",
+          "size": 870441984,
+          "sha256": "242519601a4d4c00431b94a681e7c53be47ace9c18df30b9dee0b75ac37712a6",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI_1.0.27_x64_Setup.exe",
+          "platform": "Windows",
+          "arch": "x64"
+        },
+        {
+          "kind": "data",
+          "label": "本地模型数据包",
+          "name": "manta-data.zip",
+          "size": 829570153,
+          "sha256": "e0472be1a6fce86e0d86a3fdbdb96a013264b6deb5a0a2f7fe350cfb2d70851c",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/manta-data.zip",
+          "platform": "Windows",
+          "arch": "x64"
+        },
         {
           "kind": "doc",
           "label": "产品宣传说明书",
