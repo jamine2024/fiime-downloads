@@ -4,12 +4,30 @@
   "siteUrl": "https://jamine2024.github.io/fiime-downloads/",
   "generatedAt": "2026-12-08",
   "categories": [
-    { "id": "all", "label": "全部" },
-    { "id": "ai", "label": "AI 助手" },
-    { "id": "create", "label": "内容创作" },
-    { "id": "voice", "label": "声音与配音" },
-    { "id": "service", "label": "客服与知识库" },
-    { "id": "tool", "label": "效率工具" }
+    {
+      "id": "all",
+      "label": "全部"
+    },
+    {
+      "id": "ai",
+      "label": "AI 助手"
+    },
+    {
+      "id": "create",
+      "label": "内容创作"
+    },
+    {
+      "id": "voice",
+      "label": "声音与配音"
+    },
+    {
+      "id": "service",
+      "label": "客服与知识库"
+    },
+    {
+      "id": "tool",
+      "label": "效率工具"
+    }
   ],
   "products": [
     {
@@ -66,14 +84,14 @@
         {
           "kind": "installer",
           "label": "Windows 安装包",
-          "name": "IM客服_1.1.0+11_x64-setup.exe",
+          "name": "IM-Kefu_1.1.0+11_x64-setup.exe",
           "local": "product/IM客服/IM客服_1.1.0+11_x64-setup.exe",
           "tag": "v1.1.0"
         },
         {
           "kind": "installer",
           "label": "Android 安装包",
-          "name": "IM客服_1.0.0(1000011)_arm64.apk",
+          "name": "IM-Kefu_1.0.0_1000011_arm64.apk",
           "local": "product/IM客服/IM客服_1.0.0(1000011)_arm64.apk",
           "platform": "Android",
           "arch": "arm64-v8a",
@@ -82,14 +100,14 @@
         {
           "kind": "doc",
           "label": "产品说明",
-          "name": "IM客服-产品说明-2026-11-14.pptx",
+          "name": "IM-Kefu-Product-2026-11-14.pptx",
           "local": "product/IM客服/IM客服-产品说明-2026-11-14.pptx",
           "tag": "v1.1.0"
         },
         {
           "kind": "doc",
           "label": "软件说明",
-          "name": "IM客服软件说明.txt",
+          "name": "IM-Kefu-Readme.txt",
           "local": "product/IM客服/IM客服软件说明.txt",
           "tag": "v1.1.0"
         }
@@ -120,21 +138,21 @@
         {
           "kind": "installer",
           "label": "Windows 安装包",
-          "name": "IP爆款大师-1.0.37-win-x64-internal-setup.exe",
+          "name": "IP-Master-1.0.37-win-x64-internal-setup.exe",
           "local": "product/IP爆款大师/IP爆款大师-1.0.37-win-x64-internal-setup.exe",
           "tag": "v1.0.37"
         },
         {
           "kind": "doc",
           "label": "数字人产品说明",
-          "name": "IP爆款大师-数字人产品说明.pdf",
+          "name": "IP-Master-Digital-Human-Product.pdf",
           "local": "product/IP爆款大师/IP爆款大师 · 数字人产品说明.pdf",
           "tag": "v1.0.37"
         },
         {
           "kind": "doc",
           "label": "功能图文说明",
-          "name": "IP爆款大师-产品功能图文说明.pptx",
+          "name": "IP-Master-Features.pptx",
           "local": "product/IP爆款大师/IP爆款大师-产品功能图文说明.pptx",
           "tag": "v1.0.37"
         }
@@ -152,8 +170,8 @@
       "icon": "assets/icons/manta-voice.png",
       "accent": "#1473E6",
       "accentInk": "#FFFFFF",
-      "status": "ready",
-      "badge": "免安装",
+      "status": "contact",
+      "badge": "联系客服获取",
       "splitTip": "5 卷放进同一目录，双击「合并.bat」还原完整 ZIP；SHA-256 见分卷校验值。",
       "summary": "本地跑 LongCat-AudioDiT-1B，把 CSV / Excel / TXT / Markdown 文稿整批转成 24 kHz 音频，模型与运行时随包内置。",
       "highlights": [
@@ -164,43 +182,21 @@
       ],
       "files": [
         {
-          "kind": "installer",
-          "label": "免安装包 ZIP",
-          "name": "Manta配音助手-0.1.0-x64-portable.zip",
-          "local": "product/Manta配音助手/Manta配音助手-0.1.0-x64-portable.zip",
-          "tag": "voice-v0.1.0",
-          "parts": 5,
-          "partSizeMb": 1600
-        },
-        {
           "kind": "doc",
           "label": "产品说明 PDF",
-          "name": "Manta配音助手-产品说明-v0.1.0.pdf",
+          "name": "Manta-Voice-Product-v0.1.0.pdf",
           "local": "product/Manta配音助手/Manta配音助手-产品说明-v0.1.0.pdf",
           "tag": "voice-v0.1.0"
         },
         {
           "kind": "doc",
           "label": "使用说明 PDF",
-          "name": "Manta配音助手-使用说明-v0.1.0.pdf",
+          "name": "Manta-Voice-Guide-v0.1.0.pdf",
           "local": "product/Manta配音助手/Manta配音助手-使用说明-v0.1.0.pdf",
           "tag": "voice-v0.1.0"
-        },
-        {
-          "kind": "doc",
-          "label": "合并脚本",
-          "name": "合并.bat",
-          "local": "product/Manta配音助手/分卷/合并.bat",
-          "tag": "voice-v0.1.0"
-        },
-        {
-          "kind": "doc",
-          "label": "分卷校验值",
-          "name": "SHA256SUMS.txt",
-          "local": "product/Manta配音助手/分卷/SHA256SUMS.txt",
-          "tag": "voice-v0.1.0"
         }
-      ]
+      ],
+      "contactNote": "安装包不对外分发，联系客服获取（交流群 1121243020）。"
     },
     {
       "id": "manta-video",
@@ -226,21 +222,21 @@
         {
           "kind": "installer",
           "label": "Windows 安装包",
-          "name": "Manta视频下载助手-Setup-25.12.3.exe",
+          "name": "Manta-Video-Downloader-Setup-25.12.3.exe",
           "local": "product/Manta视频下载助手/Manta视频下载助手-Setup-25.12.3.exe",
           "tag": "v25.12.3"
         },
         {
           "kind": "doc",
           "label": "产品说明",
-          "name": "Manta视频下载助手-产品说明-v25.12.3.pdf",
+          "name": "Manta-Video-Downloader-Product-v25.12.3.pdf",
           "local": "product/Manta视频下载助手/Manta视频下载助手-产品说明-v25.12.3.pdf",
           "tag": "v25.12.3"
         },
         {
           "kind": "doc",
           "label": "使用说明",
-          "name": "Manta视频下载助手-使用说明-v25.12.3.pdf",
+          "name": "Manta-Video-Downloader-Guide-v25.12.3.pdf",
           "local": "product/Manta视频下载助手/Manta视频下载助手-使用说明-v25.12.3.pdf",
           "tag": "v25.12.3"
         }
@@ -284,21 +280,21 @@
         {
           "kind": "doc",
           "label": "产品宣传说明书",
-          "name": "MantaAI产品宣传说明书.pdf",
+          "name": "MantaAI-Product-Brief.pdf",
           "local": "product/MantaAI画布OS/MantaAI产品宣传说明书.pdf",
           "tag": "v1.0.27"
         },
         {
           "kind": "doc",
           "label": "商业助手产品说明",
-          "name": "MantaAI商业助手-产品说明.pptx",
+          "name": "MantaAI-Business-Product.pptx",
           "local": "product/MantaAI画布OS/MantaAI商业助手-产品说明.pptx",
           "tag": "v1.0.27"
         },
         {
           "kind": "doc",
           "label": "模型包导入说明",
-          "name": "使用方案.txt",
+          "name": "MantaAI-Model-Import-Guide.txt",
           "local": "product/MantaAI画布OS/模型数据包/使用方案.txt",
           "tag": "v1.0.27"
         }
@@ -372,7 +368,7 @@
         {
           "kind": "doc",
           "label": "功能说明文档",
-          "name": "FiimeTTS-软件功能说明文档.pdf",
+          "name": "FiimeTTS-Feature-Guide.pdf",
           "local": "product/TTS配音工具/软件功能说明文档.pdf",
           "tag": "v1.0.0"
         }

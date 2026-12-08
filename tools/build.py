@@ -75,6 +75,20 @@ def resolve_asset(releases: dict, tag: str, name: str) -> dict | None:
     return rel.get("assets", {}).get(name)
 
 
+def resolve_parts(releases: dict, tag: str, name: str, count: int) -> list[dict]:
+    """分卷资产：name.part01 … name.partNN，按序号排序返回。"""
+    rel = releases.get("releases", {}).get(tag)
+    if not rel:
+        return []
+    assets = rel.get("assets", {})
+    out = []
+    for i in range(1, count + 1):
+        key = f"{name}.part{i:02d}"
+        if key in assets:
+            out.append(assets[key])
+    return out
+
+
 def build_card(index: int, product: dict, releases: dict, missing: list[str]) -> str:
     accent = product.get("accent", "#2F6BFF")
     accent_ink = product.get("accentInk", "#FFFFFF")
@@ -109,6 +123,17 @@ def build_card(index: int, product: dict, releases: dict, missing: list[str]) ->
             '<span class="btn-label"><span class="btn-main">安装包上传中</span>'
             '<span class="btn-sub">资产已登记，等待 Release 上传完成</span></span>'
             f'<span class="btn-icon">{ICON_CLOCK}</span></div>'
+        )
+    elif product.get("status") == "contact":
+        button = (
+            '<div class="download-btn is-contact">'
+            '<span class="btn-label"><span class="btn-main">联系客服获取</span>'
+            f'<span class="btn-sub">{esc(product.get("contactNote", "安装包不对外分发"))}</span></span>'
+            '<span class="btn-icon">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/>'
+            '</svg></span></div>'
         )
     else:
         button = (
@@ -145,6 +170,28 @@ def build_card(index: int, product: dict, releases: dict, missing: list[str]) ->
         )
 
     link_row = f'<div class="link-row">{"".join(links)}</div>' if links else ""
+
+    # 分卷：主安装包被切成多片时，卡片上给一个折叠面板
+    split_block = ""
+    if primary and primary.get("parts"):
+        parts = resolve_parts(releases, primary.get("tag", ""), primary["name"], int(primary["parts"]))
+        if parts:
+            rows = "".join(
+                f'<a class="part-row" href="{esc(a["url"])}" download="{esc(a["name"])}">'
+                f'<span class="part-idx">part{i:02d}</span>'
+                f'<span class="part-name">{esc(a["name"])}</span>'
+                f'<span class="part-size">{esc(human_size(a["size"]))}</span>'
+                f'<span class="part-get">下载</span></a>'
+                for i, a in enumerate(parts, 1)
+            )
+            split_block = (
+                '<details class="split">'
+                f'<summary><span>分卷下载</span>'
+                f'<em>{len(parts)} 卷 · {esc(human_size(sum(a["size"] for a in parts)))}</em></summary>'
+                f'<div class="split-list">{rows}</div>'
+                f'<p class="split-tip">{esc(product.get("splitTip", ""))}</p>'
+                "</details>"
+            )
 
     total = sum(
         (resolve_asset(releases, f.get("tag", ""), f["name"]) or {}).get("size", 0)
@@ -186,6 +233,7 @@ def build_card(index: int, product: dict, releases: dict, missing: list[str]) ->
             </div>
             <div class="card-foot">
               {button}
+              {split_block}
               {link_row}
             </div>
           </article>"""

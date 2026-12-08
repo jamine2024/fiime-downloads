@@ -344,6 +344,21 @@
     .download-btn.is-pending .btn-icon { background: rgba(23,23,20,.06); }
     .download-btn.is-pending:hover { filter: none; transform: none; }
 
+    .download-btn.is-contact {
+      background: #f3f0e9;
+      color: #4c4a43;
+      box-shadow: inset 0 0 0 1px rgba(23,23,20,.10);
+      cursor: default;
+    }
+
+    .download-btn.is-contact .btn-main { color: #2c2b26; }
+    .download-btn.is-contact .btn-sub { opacity: .62; }
+    .download-btn.is-contact .btn-icon {
+      background: color-mix(in srgb, var(--accent) 14%, #fff);
+      color: color-mix(in srgb, var(--accent) 85%, #000);
+    }
+    .download-btn.is-contact:hover { filter: none; transform: none; }
+
     .link-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
       margin-top: 12px; padding-top: 12px;
@@ -360,6 +375,65 @@
     .asset-link:hover { color: var(--ink); }
     .asset-link svg { width: 12px; height: 12px; opacity: .7; flex: 0 0 auto; }
     .asset-link .sz { opacity: .5; font-variant-numeric: tabular-nums; }
+
+    /* ---------- split volumes ---------- */
+    .split {
+      margin-top: 10px; border: 1px solid rgba(23,23,20,.10);
+      border-radius: 13px; background: rgba(255,255,255,.6); overflow: hidden;
+    }
+
+    .split summary {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 13px; color: #57554d; font-size: 11.5px;
+      font-weight: 700; cursor: pointer; list-style: none; user-select: none;
+    }
+
+    .split summary::-webkit-details-marker { display: none; }
+
+    .split summary::before {
+      content: ""; width: 0; height: 0;
+      border-left: 4px solid currentColor;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      transition: transform .18s ease; transform-origin: 30% 50%;
+    }
+
+    .split[open] summary::before { transform: rotate(90deg); }
+
+    .split summary em {
+      margin-left: auto; font-style: normal; font-size: 10.5px;
+      font-weight: 600; color: #918e84; font-variant-numeric: tabular-nums;
+    }
+
+    .split-list { display: grid; gap: 1px; padding: 0 6px 6px; }
+
+    .part-row {
+      display: grid; grid-template-columns: 54px minmax(0, 1fr) auto auto;
+      align-items: center; gap: 10px;
+      padding: 7px 8px; border-radius: 8px;
+      color: #55534b; font-size: 11px; font-weight: 650;
+      text-decoration: none; font-variant-numeric: tabular-nums;
+    }
+
+    .part-row:hover { background: rgba(23,23,20,.05); }
+
+    .part-idx { color: #a19e94; font-weight: 700; }
+
+    .part-name {
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      color: #7c7a70; font-weight: 600;
+    }
+
+    .part-size { color: #918e84; font-weight: 600; }
+
+    .part-get {
+      color: var(--accent); font-weight: 750; white-space: nowrap;
+    }
+
+    .split-tip {
+      margin: 0; padding: 0 13px 11px;
+      color: #8b897f; font-size: 10.5px; line-height: 1.65;
+    }
 
     .empty {
       display: none; padding: 70px 20px; border: 1px dashed var(--line-strong);
@@ -665,8 +739,8 @@
           <p>安装包托管在 GitHub Release，页面自动探测国内加速线路，选最快的一条给你。每份文件都带 SHA-256。</p>
           <div class="hero-stats" aria-label="下载信息">
             <div class="stat"><strong>8</strong><span>款产品</span></div>
-            <div class="stat"><strong>9</strong><span>个安装包</span></div>
-            <div class="stat"><strong>-</strong><span>安装包总计</span></div>
+            <div class="stat"><strong>8</strong><span>个安装包</span></div>
+            <div class="stat"><strong>819 MB</strong><span>安装包总计</span></div>
           </div>
         </div>
       </section>
@@ -711,16 +785,17 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>0.1.0</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>4.9 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <button type="button" class="download-btn" data-download="roundtable" data-asset="FiimeAI-Roundtable_0.1.0_x64-setup.exe" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v0.1.0/FiimeAI-Roundtable_0.1.0_x64-setup.exe" data-size="5091331" data-sha="0ef891dfb0e53a6111163f898e6646e57efb86e3db046cc5e0f6b68f42b7622c"><span class="btn-label"><span class="btn-main">Windows 安装包</span><span class="btn-sub">4.9 MB · Windows x64</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></button>
+              
               
             </div>
           </article>
           <article class="app-card" id="im-kefu" data-cat="service"
-                   data-text="im客服 im kefu 微信生态智能客服，机器人先答，转人工兜底 依托微信开放客服平台，把公众号、小程序、h5、开放 api 收进同一个知识库与同一条对话链路。 常见问题 7×24 自动应答，答不了的一键转人工 文档上传即问答，大模型处理复杂提问 订单查询、物流追踪、预约登记接业务系统 用户标签、定向推送、热门问题与未命中分析 im客服_1.1.0+11_x64-setup.exe im客服_1.0.0(1000011)_arm64.apk im客服-产品说明-2026-11-14.pptx im客服软件说明.txt"
+                   data-text="im客服 im kefu 微信生态智能客服，机器人先答，转人工兜底 依托微信开放客服平台，把公众号、小程序、h5、开放 api 收进同一个知识库与同一条对话链路。 常见问题 7×24 自动应答，答不了的一键转人工 文档上传即问答，大模型处理复杂提问 订单查询、物流追踪、预约登记接业务系统 用户标签、定向推送、热门问题与未命中分析 im-kefu_1.1.0+11_x64-setup.exe im-kefu_1.0.0_1000011_arm64.apk im-kefu-product-2026-11-14.pptx im-kefu-readme.txt"
                    style="--accent:#2F6BFF;--accent-ink:#FFFFFF">
             <div class="card-head">
               <div class="app-icon">
@@ -740,16 +815,17 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>1.1.0+11</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>160 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <button type="button" class="download-btn" data-download="im-kefu" data-asset="IM-Kefu_1.1.0+11_x64-setup.exe" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu_1.1.0%2B11_x64-setup.exe" data-size="3184410" data-sha="5d9433ae94307f5a79fa12a96bedb5989d674d84e8f6f039723f664aeb861bf5"><span class="btn-label"><span class="btn-main">Windows 安装包</span><span class="btn-sub">3.0 MB · Windows x64</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></button>
               
+              <div class="link-row"><button type="button" class="asset-link" data-download="im-kefu" data-asset="IM-Kefu_1.0.0_1000011_arm64.apk" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu_1.0.0_1000011_arm64.apk" data-size="155171166" data-sha="1822fc7de8f5aaa777602645debb183aad71aa3948aa6658b9d0f2fe905ccb4b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Android 安装包 <span class="sz">148 MB</span></span></button><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu-Product-2026-11-14.pptx" download="IM-Kefu-Product-2026-11-14.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>产品说明 <span class="sz">9.4 MB</span></span></a><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu-Readme.txt" download="IM-Kefu-Readme.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>软件说明 <span class="sz">2.1 KB</span></span></a></div>
             </div>
           </article>
           <article class="app-card" id="ip-master" data-cat="create"
-                   data-text="ip爆款大师 mantaip 数字人短视频流水线，不出镜也能稳定更新 学对标、改文案、克隆声音、数字人出镜、网感剪辑、标题封面、一键发布，七步都在本地工作台完成。 5–30 秒参考音频克隆音色，逐字稿对齐 人物形象一次保存，任务之间反复调用 22 种字幕定义、10 种标题样式、43 首系统 bgm 84 套封面模板，抖音 / 快手 / 小红书独立账号发布 ip爆款大师-1.0.37-win-x64-internal-setup.exe ip爆款大师-数字人产品说明.pdf ip爆款大师-产品功能图文说明.pptx"
+                   data-text="ip爆款大师 mantaip 数字人短视频流水线，不出镜也能稳定更新 学对标、改文案、克隆声音、数字人出镜、网感剪辑、标题封面、一键发布，七步都在本地工作台完成。 5–30 秒参考音频克隆音色，逐字稿对齐 人物形象一次保存，任务之间反复调用 22 种字幕定义、10 种标题样式、43 首系统 bgm 84 套封面模板，抖音 / 快手 / 小红书独立账号发布 ip-master-1.0.37-win-x64-internal-setup.exe ip-master-digital-human-product.pdf ip-master-features.pptx"
                    style="--accent:#2FD9CE;--accent-ink:#0E211F">
             <div class="card-head">
               <div class="app-icon">
@@ -769,16 +845,17 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>1.0.37</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>519 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <button type="button" class="download-btn" data-download="ip-master" data-asset="IP-Master-1.0.37-win-x64-internal-setup.exe" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-1.0.37-win-x64-internal-setup.exe" data-size="537488106" data-sha="d9a00e2a457036775c0afd2377f7a6334fe5b48bf4bfe1765bd975883a1f9e88"><span class="btn-label"><span class="btn-main">Windows 安装包</span><span class="btn-sub">513 MB · Windows x64</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></button>
               
+              <div class="link-row"><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-Digital-Human-Product.pdf" download="IP-Master-Digital-Human-Product.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>数字人产品说明 <span class="sz">615 KB</span></span></a><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-Features.pptx" download="IP-Master-Features.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>功能图文说明 <span class="sz">5.7 MB</span></span></a></div>
             </div>
           </article>
           <article class="app-card" id="manta-voice" data-cat="voice"
-                   data-text="manta配音助手 manta batch voice 长文本批量配音，音色一次克隆反复用 本地跑 longcat-audiodit-1b，把 csv / excel / txt / markdown 文稿整批转成 24 khz 音频，模型与运行时随包内置。 10–30 秒参考音频 + 逐字稿建立音色 批量导入文稿，按行拆段、指定音色 wav / mp3 输出，批次清单与日志可回溯 全程离线，文稿只写本地 sqlite manta配音助手-0.1.0-x64-portable.zip manta配音助手-产品说明-v0.1.0.pdf manta配音助手-使用说明-v0.1.0.pdf 合并.bat sha256sums.txt"
+                   data-text="manta配音助手 manta batch voice 长文本批量配音，音色一次克隆反复用 本地跑 longcat-audiodit-1b，把 csv / excel / txt / markdown 文稿整批转成 24 khz 音频，模型与运行时随包内置。 10–30 秒参考音频 + 逐字稿建立音色 批量导入文稿，按行拆段、指定音色 wav / mp3 输出，批次清单与日志可回溯 全程离线，文稿只写本地 sqlite manta-voice-product-v0.1.0.pdf manta-voice-guide-v0.1.0.pdf"
                    style="--accent:#1473E6;--accent-ink:#FFFFFF">
             <div class="card-head">
               <div class="app-icon">
@@ -786,7 +863,7 @@
               </div>
               <div class="card-head-right">
                 <span class="app-index">04</span>
-                <span class="badge">免安装</span>
+                <span class="badge">联系客服获取</span>
               </div>
             </div>
             <div class="card-body">
@@ -798,16 +875,17 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>0.1.0</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>4.9 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <div class="download-btn is-contact"><span class="btn-label"><span class="btn-main">联系客服获取</span><span class="btn-sub">安装包不对外分发，联系客服获取（交流群 1121243020）。</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></span></div>
               
+              <div class="link-row"><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Product-v0.1.0.pdf" download="Manta-Voice-Product-v0.1.0.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>产品说明 PDF <span class="sz">2.1 MB</span></span></a><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Guide-v0.1.0.pdf" download="Manta-Voice-Guide-v0.1.0.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>使用说明 PDF <span class="sz">2.8 MB</span></span></a></div>
             </div>
           </article>
           <article class="app-card" id="manta-video" data-cat="tool"
-                   data-text="manta视频下载助手 manta video downloader 七个平台的图集与视频，一次排队下完 粘贴抖音、快手、b站、小红书、tiktok、youtube 的作品链接，按设定分辨率批量落到本地目录。 7 个平台，图集与视频统一入库 4k / 2k / 1080p / 720p / 540p 分辨率可选 批量粘贴链接排队，失败项单独重试 下载目录、并发数、命名规则可配置 manta视频下载助手-setup-25.12.3.exe manta视频下载助手-产品说明-v25.12.3.pdf manta视频下载助手-使用说明-v25.12.3.pdf"
+                   data-text="manta视频下载助手 manta video downloader 七个平台的图集与视频，一次排队下完 粘贴抖音、快手、b站、小红书、tiktok、youtube 的作品链接，按设定分辨率批量落到本地目录。 7 个平台，图集与视频统一入库 4k / 2k / 1080p / 720p / 540p 分辨率可选 批量粘贴链接排队，失败项单独重试 下载目录、并发数、命名规则可配置 manta-video-downloader-setup-25.12.3.exe manta-video-downloader-product-v25.12.3.pdf manta-video-downloader-guide-v25.12.3.pdf"
                    style="--accent:#1D7BFF;--accent-ink:#FFFFFF">
             <div class="card-head">
               <div class="app-icon">
@@ -827,16 +905,17 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>25.12.3</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>101 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <button type="button" class="download-btn" data-download="manta-video" data-asset="Manta-Video-Downloader-Setup-25.12.3.exe" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Setup-25.12.3.exe" data-size="100335900" data-sha="d97df3224ad9ba3471441eda86972b2b04ef132d5db14a329ac34dea061217d7"><span class="btn-label"><span class="btn-main">Windows 安装包</span><span class="btn-sub">95.7 MB · Windows x64</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></button>
               
+              <div class="link-row"><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Product-v25.12.3.pdf" download="Manta-Video-Downloader-Product-v25.12.3.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>产品说明 <span class="sz">2.4 MB</span></span></a><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Guide-v25.12.3.pdf" download="Manta-Video-Downloader-Guide-v25.12.3.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>使用说明 <span class="sz">2.5 MB</span></span></a></div>
             </div>
           </article>
           <article class="app-card" id="canvas-os" data-cat="create"
-                   data-text="mantaai 画布 os mantaai canvas os 总控台 + 账号矩阵 + 可视化工作流 把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。 51 个可接入平台，5 个可直接发布 39 个节点、160 个节点类型，工作流可视化编排 账号按用途分池，登录状态与有效期可查 本地模型离线推理，数据留在本机 mantaai_1.0.27_x64_setup.exe manta-data.zip mantaai产品宣传说明书.pdf mantaai商业助手-产品说明.pptx 使用方案.txt"
+                   data-text="mantaai 画布 os mantaai canvas os 总控台 + 账号矩阵 + 可视化工作流 把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。 51 个可接入平台，5 个可直接发布 39 个节点、160 个节点类型，工作流可视化编排 账号按用途分池，登录状态与有效期可查 本地模型离线推理，数据留在本机 mantaai_1.0.27_x64_setup.exe manta-data.zip mantaai-product-brief.pdf mantaai-business-product.pptx mantaai-model-import-guide.txt"
                    style="--accent:#4DE3C8;--accent-ink:#0B1A18">
             <div class="card-head">
               <div class="app-icon">
@@ -856,12 +935,13 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>1.0.27</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>3.6 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
               <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
               
+              <div class="link-row"><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Product-Brief.pdf" download="MantaAI-Product-Brief.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>产品宣传说明书 <span class="sz">1.1 MB</span></span></a><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Business-Product.pptx" download="MantaAI-Business-Product.pptx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>商业助手产品说明 <span class="sz">2.5 MB</span></span></a><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Model-Import-Guide.txt" download="MantaAI-Model-Import-Guide.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>模型包导入说明 <span class="sz">118 B</span></span></a></div>
             </div>
           </article>
           <article class="app-card" id="okb" data-cat="service"
@@ -885,16 +965,17 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>0.3.0</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>53.8 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <button type="button" class="download-btn" data-download="okb" data-asset="okb_0.3.0_x64-setup.exe" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v0.3.0/okb_0.3.0_x64-setup.exe" data-size="55661550" data-sha="de3769bedb25f748c734ec09a3341474012234eb78da86bc6210be7e3439e5ab"><span class="btn-label"><span class="btn-main">Windows 安装包</span><span class="btn-sub">53.1 MB · Windows x64</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></button>
               
+              <div class="link-row"><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v0.3.0/okb-user-guide.pdf" download="okb-user-guide.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>用户图文说明 <span class="sz">758 KB</span></span></a></div>
             </div>
           </article>
           <article class="app-card" id="fiime-tts" data-cat="voice"
-                   data-text="fiimetts fiimetts 文字转语音，预设、克隆、声音设计三选一 输入文本选音色就出成品；也可以用一段自己的录音建克隆音色，或按场景描述生成专属声音。 官方预设一键试听，中英文男声女声齐备 录音或上传素材建克隆音色，反复调用 文字描述场景生成音色，带情绪与节奏 风格指令微调语气，结果可回放可导出 fiimetts_1.0.0_x64-setup.exe fiimetts-软件功能说明文档.pdf"
+                   data-text="fiimetts fiimetts 文字转语音，预设、克隆、声音设计三选一 输入文本选音色就出成品；也可以用一段自己的录音建克隆音色，或按场景描述生成专属声音。 官方预设一键试听，中英文男声女声齐备 录音或上传素材建克隆音色，反复调用 文字描述场景生成音色，带情绪与节奏 风格指令微调语气，结果可回放可导出 fiimetts_1.0.0_x64-setup.exe fiimetts-feature-guide.pdf"
                    style="--accent:#F26A1B;--accent-ink:#FFFFFF">
             <div class="card-head">
               <div class="app-icon">
@@ -914,12 +995,13 @@
               <dl class="specs">
                 <div><dt>版本</dt><dd>1.0.0</dd></div>
                 <div><dt>平台</dt><dd>Windows</dd></div>
-                <div><dt>体积</dt><dd>-</dd></div>
+                <div><dt>体积</dt><dd>2.3 MB</dd></div>
               </dl>
             </div>
             <div class="card-foot">
-              <div class="download-btn is-pending"><span class="btn-label"><span class="btn-main">安装包上传中</span><span class="btn-sub">资产已登记，等待 Release 上传完成</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+              <button type="button" class="download-btn" data-download="fiime-tts" data-asset="FiimeTTS_1.0.0_x64-setup.exe" data-url="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.0/FiimeTTS_1.0.0_x64-setup.exe" data-size="1793840" data-sha="17926bd173df6d7575b4b214be79e4be0dec7904a8571d14cc6114cc9e733455"><span class="btn-label"><span class="btn-main">Windows 安装包</span><span class="btn-sub">1.7 MB · Windows x64</span></span><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span></button>
               
+              <div class="link-row"><a class="asset-link" href="https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.0/FiimeTTS-Feature-Guide.pdf" download="FiimeTTS-Feature-Guide.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>功能说明文档 <span class="sz">572 KB</span></span></a></div>
             </div>
           </article>
         </div>
@@ -972,8 +1054,8 @@
     </main>
 
     <footer class="footer">
-      <span>共 8 款产品 · 9 个安装包 · -</span>
-      <span>构建于 2026-12-08 · <a href="data/catalog.json">catalog.json</a></span>
+      <span>共 8 款产品 · 8 个安装包 · 819 MB</span>
+      <span>构建于 2026-12-09 · <a href="data/catalog.json">catalog.json</a></span>
     </footer>
   </div>
 
@@ -1027,7 +1109,7 @@
   (function () {
     'use strict';
 
-    var CATALOG = {"format":1,"repo":"jamine2024/fiime-downloads","generatedAt":"2026-12-08T15:20:20Z","products":[{"id":"roundtable","name":"圆桌AI","en":"FiimeAI Roundtable","version":"0.1.0","category":"ai","tagline":"多角色 AI 圆桌，把一个问题辩到底","summary":"战略家、操盘手、破局者、史学家、魔鬼代言人五个角色轮流发言，多轮辩论后给出结论。会话与用量落在本机 SQLite。","files":[]},{"id":"im-kefu","name":"IM客服","en":"IM Kefu","version":"1.1.0+11","category":"service","tagline":"微信生态智能客服，机器人先答，转人工兜底","summary":"依托微信开放客服平台，把公众号、小程序、H5、开放 API 收进同一个知识库与同一条对话链路。","files":[]},{"id":"ip-master","name":"IP爆款大师","en":"MantaIP","version":"1.0.37","category":"create","tagline":"数字人短视频流水线，不出镜也能稳定更新","summary":"学对标、改文案、克隆声音、数字人出镜、网感剪辑、标题封面、一键发布，七步都在本地工作台完成。","files":[]},{"id":"manta-voice","name":"Manta配音助手","en":"Manta Batch Voice","version":"0.1.0","category":"voice","tagline":"长文本批量配音，音色一次克隆反复用","summary":"本地跑 LongCat-AudioDiT-1B，把 CSV / Excel / TXT / Markdown 文稿整批转成 24 kHz 音频，模型与运行时随包内置。","files":[]},{"id":"manta-video","name":"Manta视频下载助手","en":"Manta Video Downloader","version":"25.12.3","category":"tool","tagline":"七个平台的图集与视频，一次排队下完","summary":"粘贴抖音、快手、B站、小红书、TikTok、YouTube 的作品链接，按设定分辨率批量落到本地目录。","files":[]},{"id":"canvas-os","name":"MantaAI 画布 OS","en":"MantaAI Canvas OS","version":"1.0.27","category":"create","tagline":"总控台 + 账号矩阵 + 可视化工作流","summary":"把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。","files":[]},{"id":"okb","name":"OKB 知识库","en":"okb","version":"0.3.0","category":"service","tagline":"企业文档知识库，每个回答都带原文出处","summary":"单机与局域网两种模式。文档统一导入，检索与问答在内网完成，回答附带引用并可跳回原文。","files":[]},{"id":"fiime-tts","name":"FiimeTTS","en":"FiimeTTS","version":"1.0.0","category":"voice","tagline":"文字转语音，预设、克隆、声音设计三选一","summary":"输入文本选音色就出成品；也可以用一段自己的录音建克隆音色，或按场景描述生成专属声音。","files":[]}]};
+    var CATALOG = {"format":1,"repo":"jamine2024/fiime-downloads","generatedAt":"2026-12-08T17:14:18Z","products":[{"id":"roundtable","name":"圆桌AI","en":"FiimeAI Roundtable","version":"0.1.0","category":"ai","tagline":"多角色 AI 圆桌，把一个问题辩到底","summary":"战略家、操盘手、破局者、史学家、魔鬼代言人五个角色轮流发言，多轮辩论后给出结论。会话与用量落在本机 SQLite。","files":[{"kind":"installer","label":"Windows 安装包","name":"FiimeAI-Roundtable_0.1.0_x64-setup.exe","size":5091331,"sha256":"0ef891dfb0e53a6111163f898e6646e57efb86e3db046cc5e0f6b68f42b7622c","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v0.1.0/FiimeAI-Roundtable_0.1.0_x64-setup.exe","platform":"Windows","arch":"x64"}]},{"id":"im-kefu","name":"IM客服","en":"IM Kefu","version":"1.1.0+11","category":"service","tagline":"微信生态智能客服，机器人先答，转人工兜底","summary":"依托微信开放客服平台，把公众号、小程序、H5、开放 API 收进同一个知识库与同一条对话链路。","files":[{"kind":"installer","label":"Windows 安装包","name":"IM-Kefu_1.1.0+11_x64-setup.exe","size":3184410,"sha256":"5d9433ae94307f5a79fa12a96bedb5989d674d84e8f6f039723f664aeb861bf5","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu_1.1.0%2B11_x64-setup.exe","platform":"Windows","arch":"x64"},{"kind":"installer","label":"Android 安装包","name":"IM-Kefu_1.0.0_1000011_arm64.apk","size":155171166,"sha256":"1822fc7de8f5aaa777602645debb183aad71aa3948aa6658b9d0f2fe905ccb4b","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu_1.0.0_1000011_arm64.apk","platform":"Android","arch":"arm64-v8a"},{"kind":"doc","label":"产品说明","name":"IM-Kefu-Product-2026-11-14.pptx","size":9875345,"sha256":"a638ea765274403f27cddb7ae0c284da0a4e2c8c0a81611066dcf44318b06b12","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu-Product-2026-11-14.pptx","platform":"Windows","arch":"x64"},{"kind":"doc","label":"软件说明","name":"IM-Kefu-Readme.txt","size":2103,"sha256":"03f224b5d68707d2cfeb2d3ca6c1662724d3435da25a1f388e4e19cbe65af542","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu-Readme.txt","platform":"Windows","arch":"x64"}]},{"id":"ip-master","name":"IP爆款大师","en":"MantaIP","version":"1.0.37","category":"create","tagline":"数字人短视频流水线，不出镜也能稳定更新","summary":"学对标、改文案、克隆声音、数字人出镜、网感剪辑、标题封面、一键发布，七步都在本地工作台完成。","files":[{"kind":"installer","label":"Windows 安装包","name":"IP-Master-1.0.37-win-x64-internal-setup.exe","size":537488106,"sha256":"d9a00e2a457036775c0afd2377f7a6334fe5b48bf4bfe1765bd975883a1f9e88","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-1.0.37-win-x64-internal-setup.exe","platform":"Windows","arch":"x64"},{"kind":"doc","label":"数字人产品说明","name":"IP-Master-Digital-Human-Product.pdf","size":630099,"sha256":"597b442faf9f4880741b7811687b947e6d93290d948cd3e4961a69bd9ae6ab70","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-Digital-Human-Product.pdf","platform":"Windows","arch":"x64"},{"kind":"doc","label":"功能图文说明","name":"IP-Master-Features.pptx","size":5985691,"sha256":"fcdcb9534b9b19a394a21b18a7cf0b8ad73109db0b06457a54116c7e1f921ab4","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-Features.pptx","platform":"Windows","arch":"x64"}]},{"id":"manta-voice","name":"Manta配音助手","en":"Manta Batch Voice","version":"0.1.0","category":"voice","tagline":"长文本批量配音，音色一次克隆反复用","summary":"本地跑 LongCat-AudioDiT-1B，把 CSV / Excel / TXT / Markdown 文稿整批转成 24 kHz 音频，模型与运行时随包内置。","files":[{"kind":"doc","label":"产品说明 PDF","name":"Manta-Voice-Product-v0.1.0.pdf","size":2220884,"sha256":"8e2a83733ab9a9ef56d1919542b91195da752cc2e8d7617bdd4317d7bfdc3e55","url":"https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Product-v0.1.0.pdf","platform":"Windows","arch":"x64"},{"kind":"doc","label":"使用说明 PDF","name":"Manta-Voice-Guide-v0.1.0.pdf","size":2963065,"sha256":"e637502063070150580f238073637ce950fa9670157b182caf8ac92539f13b0d","url":"https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Guide-v0.1.0.pdf","platform":"Windows","arch":"x64"}]},{"id":"manta-video","name":"Manta视频下载助手","en":"Manta Video Downloader","version":"25.12.3","category":"tool","tagline":"七个平台的图集与视频，一次排队下完","summary":"粘贴抖音、快手、B站、小红书、TikTok、YouTube 的作品链接，按设定分辨率批量落到本地目录。","files":[{"kind":"installer","label":"Windows 安装包","name":"Manta-Video-Downloader-Setup-25.12.3.exe","size":100335900,"sha256":"d97df3224ad9ba3471441eda86972b2b04ef132d5db14a329ac34dea061217d7","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Setup-25.12.3.exe","platform":"Windows","arch":"x64"},{"kind":"doc","label":"产品说明","name":"Manta-Video-Downloader-Product-v25.12.3.pdf","size":2533508,"sha256":"70f30ae35815ae5a5b4350613213e15fde765a719b4a739204054c73fd6e4401","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Product-v25.12.3.pdf","platform":"Windows","arch":"x64"},{"kind":"doc","label":"使用说明","name":"Manta-Video-Downloader-Guide-v25.12.3.pdf","size":2577823,"sha256":"1a3449ce320059c076db223767ecc9f5e71a4e5e161705ad1edfabfe5b36390b","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Guide-v25.12.3.pdf","platform":"Windows","arch":"x64"}]},{"id":"canvas-os","name":"MantaAI 画布 OS","en":"MantaAI Canvas OS","version":"1.0.27","category":"create","tagline":"总控台 + 账号矩阵 + 可视化工作流","summary":"把账号、素材、关键词、模板、选题与发布放进同一张画布；模型可全本地运行，断网也能继续。","files":[{"kind":"doc","label":"产品宣传说明书","name":"MantaAI-Product-Brief.pdf","size":1145199,"sha256":"cd38c5e2371db630037300beb8cd2c0fe36d6843b8a2d4916b11425e18222a6f","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Product-Brief.pdf","platform":"Windows","arch":"x64"},{"kind":"doc","label":"商业助手产品说明","name":"MantaAI-Business-Product.pptx","size":2667761,"sha256":"d1eff985d9e98da6bf28ea598fae4270b799fb8ddc35399e418849fc5c9b082a","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Business-Product.pptx","platform":"Windows","arch":"x64"},{"kind":"doc","label":"模型包导入说明","name":"MantaAI-Model-Import-Guide.txt","size":118,"sha256":"c3cfaf498f7044919c2c852ac8b4dc0afb1fd4fb618fc853058c39b4590a9632","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Model-Import-Guide.txt","platform":"Windows","arch":"x64"}]},{"id":"okb","name":"OKB 知识库","en":"okb","version":"0.3.0","category":"service","tagline":"企业文档知识库，每个回答都带原文出处","summary":"单机与局域网两种模式。文档统一导入，检索与问答在内网完成，回答附带引用并可跳回原文。","files":[{"kind":"installer","label":"Windows 安装包","name":"okb_0.3.0_x64-setup.exe","size":55661550,"sha256":"de3769bedb25f748c734ec09a3341474012234eb78da86bc6210be7e3439e5ab","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v0.3.0/okb_0.3.0_x64-setup.exe","platform":"Windows","arch":"x64"},{"kind":"doc","label":"用户图文说明","name":"okb-user-guide.pdf","size":776597,"sha256":"67b8af8484e321aaff854ef7e40e236ed33677f82267f65b5b1702281d9fb3c3","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v0.3.0/okb-user-guide.pdf","platform":"Windows","arch":"x64"}]},{"id":"fiime-tts","name":"FiimeTTS","en":"FiimeTTS","version":"1.0.0","category":"voice","tagline":"文字转语音，预设、克隆、声音设计三选一","summary":"输入文本选音色就出成品；也可以用一段自己的录音建克隆音色，或按场景描述生成专属声音。","files":[{"kind":"installer","label":"Windows 安装包","name":"FiimeTTS_1.0.0_x64-setup.exe","size":1793840,"sha256":"17926bd173df6d7575b4b214be79e4be0dec7904a8571d14cc6114cc9e733455","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.0/FiimeTTS_1.0.0_x64-setup.exe","platform":"Windows","arch":"x64"},{"kind":"doc","label":"功能说明文档","name":"FiimeTTS-Feature-Guide.pdf","size":585807,"sha256":"010ba8c8d70496bb2d091afe5c908a0695a6cff607ce3ea407568fc989511d1a","url":"https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.0/FiimeTTS-Feature-Guide.pdf","platform":"Windows","arch":"x64"}]}]};
     var RACE_TIMEOUT_MS = 9000;      // 单节点最长等待
     var RACE_WINDOW_MS = 6500;       // 测速总窗口，到点就用当前最快的
     var PROBE_BYTES = 65536;         // 只读 64 KB 估算吞吐

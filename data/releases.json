@@ -1,0 +1,201 @@
+{
+  "repo": "jamine2024/fiime-downloads",
+  "releases": {
+    "v0.1.0": {
+      "tag": "v0.1.0",
+      "id": 473928744,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v0.1.0",
+      "assets": {
+        "FiimeAI-Roundtable_0.1.0_x64-setup.exe": {
+          "name": "FiimeAI-Roundtable_0.1.0_x64-setup.exe",
+          "size": 5091331,
+          "sha256": "0ef891dfb0e53a6111163f898e6646e57efb86e3db046cc5e0f6b68f42b7622c",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v0.1.0/FiimeAI-Roundtable_0.1.0_x64-setup.exe",
+          "part": false
+        }
+      }
+    },
+    "v0.3.0": {
+      "tag": "v0.3.0",
+      "id": 473933404,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v0.3.0",
+      "assets": {
+        "okb_0.3.0_x64-setup.exe": {
+          "name": "okb_0.3.0_x64-setup.exe",
+          "size": 55661550,
+          "sha256": "de3769bedb25f748c734ec09a3341474012234eb78da86bc6210be7e3439e5ab",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v0.3.0/okb_0.3.0_x64-setup.exe",
+          "part": false
+        },
+        "okb-user-guide.pdf": {
+          "name": "okb-user-guide.pdf",
+          "size": 776597,
+          "sha256": "67b8af8484e321aaff854ef7e40e236ed33677f82267f65b5b1702281d9fb3c3",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v0.3.0/okb-user-guide.pdf",
+          "part": false
+        }
+      }
+    },
+    "v1.0.0": {
+      "tag": "v1.0.0",
+      "id": 473965476,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v1.0.0",
+      "assets": {
+        "FiimeTTS_1.0.0_x64-setup.exe": {
+          "name": "FiimeTTS_1.0.0_x64-setup.exe",
+          "size": 1793840,
+          "sha256": "17926bd173df6d7575b4b214be79e4be0dec7904a8571d14cc6114cc9e733455",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.0/FiimeTTS_1.0.0_x64-setup.exe",
+          "part": false
+        },
+        "FiimeTTS-Feature-Guide.pdf": {
+          "name": "FiimeTTS-Feature-Guide.pdf",
+          "size": 585807,
+          "sha256": "010ba8c8d70496bb2d091afe5c908a0695a6cff607ce3ea407568fc989511d1a",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.0/FiimeTTS-Feature-Guide.pdf",
+          "part": false
+        }
+      }
+    },
+    "v1.0.27": {
+      "tag": "v1.0.27",
+      "id": 473965377,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v1.0.27",
+      "assets": {
+        "MantaAI-Product-Brief.pdf": {
+          "name": "MantaAI-Product-Brief.pdf",
+          "size": 1145199,
+          "sha256": "cd38c5e2371db630037300beb8cd2c0fe36d6843b8a2d4916b11425e18222a6f",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Product-Brief.pdf",
+          "part": false
+        },
+        "MantaAI-Business-Product.pptx": {
+          "name": "MantaAI-Business-Product.pptx",
+          "size": 2667761,
+          "sha256": "d1eff985d9e98da6bf28ea598fae4270b799fb8ddc35399e418849fc5c9b082a",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Business-Product.pptx",
+          "part": false
+        },
+        "MantaAI-Model-Import-Guide.txt": {
+          "name": "MantaAI-Model-Import-Guide.txt",
+          "size": 118,
+          "sha256": "c3cfaf498f7044919c2c852ac8b4dc0afb1fd4fb618fc853058c39b4590a9632",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.27/MantaAI-Model-Import-Guide.txt",
+          "part": false
+        }
+      }
+    },
+    "v1.0.37": {
+      "tag": "v1.0.37",
+      "id": 473965190,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v1.0.37",
+      "assets": {
+        "IP-Master-1.0.37-win-x64-internal-setup.exe": {
+          "name": "IP-Master-1.0.37-win-x64-internal-setup.exe",
+          "size": 537488106,
+          "sha256": "d9a00e2a457036775c0afd2377f7a6334fe5b48bf4bfe1765bd975883a1f9e88",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-1.0.37-win-x64-internal-setup.exe",
+          "part": false
+        },
+        "IP-Master-Digital-Human-Product.pdf": {
+          "name": "IP-Master-Digital-Human-Product.pdf",
+          "size": 630099,
+          "sha256": "597b442faf9f4880741b7811687b947e6d93290d948cd3e4961a69bd9ae6ab70",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-Digital-Human-Product.pdf",
+          "part": false
+        },
+        "IP-Master-Features.pptx": {
+          "name": "IP-Master-Features.pptx",
+          "size": 5985691,
+          "sha256": "fcdcb9534b9b19a394a21b18a7cf0b8ad73109db0b06457a54116c7e1f921ab4",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.0.37/IP-Master-Features.pptx",
+          "part": false
+        }
+      }
+    },
+    "v1.1.0": {
+      "tag": "v1.1.0",
+      "id": 473965135,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v1.1.0",
+      "assets": {
+        "IM-Kefu_1.1.0+11_x64-setup.exe": {
+          "name": "IM-Kefu_1.1.0+11_x64-setup.exe",
+          "size": 3184410,
+          "sha256": "5d9433ae94307f5a79fa12a96bedb5989d674d84e8f6f039723f664aeb861bf5",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu_1.1.0%2B11_x64-setup.exe",
+          "part": false
+        },
+        "IM-Kefu_1.0.0_1000011_arm64.apk": {
+          "name": "IM-Kefu_1.0.0_1000011_arm64.apk",
+          "size": 155171166,
+          "sha256": "1822fc7de8f5aaa777602645debb183aad71aa3948aa6658b9d0f2fe905ccb4b",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu_1.0.0_1000011_arm64.apk",
+          "part": false
+        },
+        "IM-Kefu-Product-2026-11-14.pptx": {
+          "name": "IM-Kefu-Product-2026-11-14.pptx",
+          "size": 9875345,
+          "sha256": "a638ea765274403f27cddb7ae0c284da0a4e2c8c0a81611066dcf44318b06b12",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu-Product-2026-11-14.pptx",
+          "part": false
+        },
+        "IM-Kefu-Readme.txt": {
+          "name": "IM-Kefu-Readme.txt",
+          "size": 2103,
+          "sha256": "03f224b5d68707d2cfeb2d3ca6c1662724d3435da25a1f388e4e19cbe65af542",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v1.1.0/IM-Kefu-Readme.txt",
+          "part": false
+        }
+      }
+    },
+    "v25.12.3": {
+      "tag": "v25.12.3",
+      "id": 473965297,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/v25.12.3",
+      "assets": {
+        "Manta-Video-Downloader-Setup-25.12.3.exe": {
+          "name": "Manta-Video-Downloader-Setup-25.12.3.exe",
+          "size": 100335900,
+          "sha256": "d97df3224ad9ba3471441eda86972b2b04ef132d5db14a329ac34dea061217d7",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Setup-25.12.3.exe",
+          "part": false
+        },
+        "Manta-Video-Downloader-Product-v25.12.3.pdf": {
+          "name": "Manta-Video-Downloader-Product-v25.12.3.pdf",
+          "size": 2533508,
+          "sha256": "70f30ae35815ae5a5b4350613213e15fde765a719b4a739204054c73fd6e4401",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Product-v25.12.3.pdf",
+          "part": false
+        },
+        "Manta-Video-Downloader-Guide-v25.12.3.pdf": {
+          "name": "Manta-Video-Downloader-Guide-v25.12.3.pdf",
+          "size": 2577823,
+          "sha256": "1a3449ce320059c076db223767ecc9f5e71a4e5e161705ad1edfabfe5b36390b",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/v25.12.3/Manta-Video-Downloader-Guide-v25.12.3.pdf",
+          "part": false
+        }
+      }
+    },
+    "voice-v0.1.0": {
+      "tag": "voice-v0.1.0",
+      "assets": {
+        "Manta-Voice-Product-v0.1.0.pdf": {
+          "name": "Manta-Voice-Product-v0.1.0.pdf",
+          "size": 2220884,
+          "sha256": "8e2a83733ab9a9ef56d1919542b91195da752cc2e8d7617bdd4317d7bfdc3e55",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Product-v0.1.0.pdf",
+          "part": false
+        },
+        "Manta-Voice-Guide-v0.1.0.pdf": {
+          "name": "Manta-Voice-Guide-v0.1.0.pdf",
+          "size": 2963065,
+          "sha256": "e637502063070150580f238073637ce950fa9670157b182caf8ac92539f13b0d",
+          "url": "https://github.com/jamine2024/fiime-downloads/releases/download/voice-v0.1.0/Manta-Voice-Guide-v0.1.0.pdf",
+          "part": false
+        }
+      },
+      "id": 474024593,
+      "html_url": "https://github.com/jamine2024/fiime-downloads/releases/tag/voice-v0.1.0"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+
+=== Բ��AI (roundtable)
+  release v0.1.0  (1 �������ʲ�)
+    skip FiimeAI-Roundtable_0.1.0_x64-setup.exe (4.9 MB)
+
+=== IM�ͷ� (im-kefu)
+  release v1.1.0  (4 �������ʲ�)
+    skip IM-Kefu_1.1.0+11_x64-setup.exe (3.0 MB)
+    skip IM-Kefu_1.0.0_1000011_arm64.apk (148.0 MB)
+    skip IM-Kefu-Product-2026-11-14.pptx (9.4 MB)
+    skip IM-Kefu-Readme.txt (0.0 MB)
+
+=== IP�����ʦ (ip-master)
+  release v1.0.37  (3 �������ʲ�)
+    skip IP-Master-1.0.37-win-x64-internal-setup.exe (512.6 MB)
+    skip IP-Master-Digital-Human-Product.pdf (0.6 MB)
+    skip IP-Master-Features.pptx (5.7 MB)
+
+=== Manta�������� (manta-voice)
+  release voice-v0.1.0  (0 �������ʲ�)
+  ��Ƭ Manta��������-0.1.0-x64-portable.zip �� 5 �� �� 1600 MB
+
+=== Manta��Ƶ�������� (manta-video)
+  release v25.12.3  (2 �������ʲ�)
+    skip Manta-Video-Downloader-Setup-25.12.3.exe (95.7 MB)
+    skip Manta-Video-Downloader-Product-v25.12.3.pdf (2.4 MB)
+
+=== MantaAI ���� OS (canvas-os)
+  release v1.0.27  (3 �������ʲ�)
+    skip MantaAI-Product-Brief.pdf (1.1 MB)
+    skip MantaAI-Business-Product.pptx (2.5 MB)
+    skip MantaAI-Model-Import-Guide.txt (0.0 MB)
+
+=== OKB ֪ʶ�� (okb)
+  release v0.3.0  (2 �������ʲ�)
+    skip okb_0.3.0_x64-setup.exe (53.1 MB)
+    skip okb-user-guide.pdf (0.7 MB)
+
+=== FiimeTTS (fiime-tts)
+  release v1.0.0  (2 �������ʲ�)
+    skip FiimeTTS_1.0.0_x64-setup.exe (1.7 MB)
+    skip FiimeTTS-Feature-Guide.pdf (0.6 MB)
+
+��ʼ�ϴ� 12 ���ʲ� / 9.20 GB������ 5
